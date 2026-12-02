@@ -26,7 +26,7 @@ No VAT is added (the prices are what families pay).
 All three:
 - Quantity adjustable 1–4 (one place per child, so siblings book together).
 - Custom field 1, dropdown, required: "Which class?" with one option per confirmed class
-  ("Kids yoga, ages 4–12 (kids only)" and "Family yoga, kids and grown-ups together").
+  ("Kids yoga: Football (Tue)", "Kids yoga: Garden (Thu)" and "Family yoga").
   The labels carry no venue or time, so they only change if a class is added; they must
   match the names in `BOOKING.classes` in `yoga/index.html`.
 - Phone number collected (for class-day messages). Email is always collected by Stripe.
