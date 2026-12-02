@@ -177,24 +177,20 @@
     <h2 id="classes">Classes</h2>
     <div class="yg-grid">
       <div class="yg-card">
-        <span class="yg-tag">All ages</span>
-        <h3>Family classes</h3>
-        <p>Children and their grown-ups, together on the mat. Everyone is a Seedling, whatever their age.</p>
+        <span class="yg-tag">Ages 3&ndash;9 &middot; kids only</span>
+        <h3>Kids yoga</h3>
+        <p>One playful class for children aged 3 to 9. Little ones and big ones learn side by side, and every pose has an easier and a trickier way. Grown-ups drop off and collect.</p>
       </div>
       <div class="yg-card">
-        <span class="yg-tag">Ages 3&ndash;5</span>
-        <h3>Little ones</h3>
-        <p>Short, playful, and full of movement. A grown-up stays in the room.</p>
+        <span class="yg-tag">All ages &middot; together</span>
+        <h3>Family yoga</h3>
+        <p>Children and their grown-ups, together on the mat, at the weekend. Everyone is a Seedling, whatever their age.</p>
       </div>
-      <div class="yg-card">
-        <span class="yg-tag">Ages 6&ndash;9</span>
-        <h3>Kids</h3>
-        <p>Longer journeys, trickier poses, and more breathing games.</p>
-      </div>
+    </div>
     </div>
 
     <h2 id="book">Book a place</h2>
-    <p class="yg-narrow">Spring term runs from 4 January to 25 March 2027, with no classes in half-term (15&ndash;19 February). Each child books their own place. Grown-ups don&rsquo;t pay.</p>
+    <p class="yg-narrow">Spring term runs from 4 January to 25 March 2027, with no classes in half-term (15&ndash;19 February). Each child books their own place. Grown-ups at family yoga don&rsquo;t pay.</p>
     <div class="yg-grid yg-prices">
       <div class="yg-card">
         <span class="yg-tag">Best value</span>
@@ -312,7 +308,7 @@
     <div class="yg-faq yg-narrow">
       <details>
         <summary>Do grown-ups join in?</summary>
-        <p>In family classes, yes. That&rsquo;s the point: everyone starts as a Seedling. For ages 3&ndash;5, a grown-up stays in the room. For ages 6&ndash;9, grown-ups can drop off.</p>
+        <p>In family yoga, yes. That&rsquo;s the point: everyone starts as a Seedling. Kids yoga is just for the children, so grown-ups drop off and collect.</p>
       </details>
       <details>
         <summary>Does my child need to have done yoga before?</summary>
@@ -354,9 +350,8 @@
         <input type="email" id="yg-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="yg-status">
         <fieldset>
           <legend>Which classes interest you? <span style="font-weight:400">(optional)</span></legend>
-          <label class="yg-check"><input type="checkbox" name="classes" value="family"><span>Family classes</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="ages-3-5"><span>Little ones, ages 3&ndash;5</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="ages-6-9"><span>Kids, ages 6&ndash;9</span></label>
+          <label class="yg-check"><input type="checkbox" name="classes" value="kids-3-9"><span>Kids yoga, ages 3&ndash;9</span></label>
+          <label class="yg-check"><input type="checkbox" name="classes" value="family"><span>Family yoga</span></label>
           <label class="yg-check"><input type="checkbox" name="classes" value="setting"><span>For my nursery or school</span></label>
         </fieldset>
         <label class="yg-check" for="yg-consent" style="margin-top:var(--sp-4) !important">
@@ -404,10 +399,10 @@
           trial: 'https://buy.stripe.com/eVq9AU3JA0RNaxG5NmbjW02'
         },
         classes: [
-          // Planned 2 Dec 2026, not booked yet. Fill in and set confirmed: true once each venue is booked.
-          { name: 'Family class', ages: 'All ages', day: 'Mondays', time: '4:15pm', venue: 'Better Swiss Cottage', confirmed: false, full: false },
-          { name: 'Kids', ages: 'Ages 6\u20139', day: 'Thursdays', time: '3:45pm', venue: 'Castlehaven Community Centre', confirmed: false, full: false },
-          { name: 'Little ones', ages: 'Ages 3\u20135', day: 'Saturdays', time: '11:15am', venue: 'Abbey Community Centre', confirmed: false, full: false }
+          // Not booked yet. Fill in day, time and venue, then set confirmed: true once each venue is booked.
+          // Names match the "Which class?" options on the Stripe links.
+          { name: 'Kids yoga', ages: 'Ages 3\u20139, kids only', day: 'Thursdays', time: '3:45pm', venue: 'Castlehaven Community Centre', confirmed: false, full: false },
+          { name: 'Family yoga', ages: 'Kids and grown-ups together', day: 'Sundays', time: 'TBC', venue: 'TBC', confirmed: false, full: false }
         ]
       };
       var live = BOOKING.classes.filter(function (c) { return c.confirmed; });

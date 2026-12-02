@@ -26,8 +26,9 @@ No VAT is added (the prices are what families pay).
 All three:
 - Quantity adjustable 1–4 (one place per child, so siblings book together).
 - Custom field 1, dropdown, required: "Which class?" with one option per confirmed class
-  (for example "Family class, Mon 4:15pm, Better Swiss Cottage"). Edit the options when the
-  timetable changes; they must match `BOOKING.classes` in `yoga/index.html`.
+  ("Kids yoga, ages 3–9 (kids only)" and "Family yoga, kids and grown-ups together").
+  The labels carry no venue or time, so they only change if a class is added; they must
+  match the names in `BOOKING.classes` in `yoga/index.html`.
 - Phone number collected (for class-day messages). Email is always collected by Stripe.
 - Text above the Pay button: "By booking you agree to the [booking terms](https://virwave.com/yoga/booking-terms).
   You'll fill in a consent and health form for each child before their first class."
