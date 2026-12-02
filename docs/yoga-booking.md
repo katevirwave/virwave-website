@@ -41,8 +41,9 @@ Term link only:
 
 Live links (2 Dec 2026): term https://buy.stripe.com/aFafZifsieID8py3FebjW00,
 drop-in https://buy.stripe.com/cNi28sa7Y9oj21aa3CbjW01, trial https://buy.stripe.com/eVq9AU3JA0RNaxG5NmbjW02.
-Dropdown values in payment exports are left over from the first labels:
-`familyclassmon415pmbetterswisscottage` = Kids yoga, `kids69thu345pmcastlehaven` = Family yoga.
+Dropdown values in payment exports are left over from earlier labels:
+`familyclassmon415pmbetterswisscottage` = Kids yoga: Football (Tue),
+`kids69thu345pmcastlehaven` = Kids yoga: Garden (Thu), `familyyoga` = Family yoga.
 The text above Pay is not set (the dashboard has no field for it); /yoga/booked carries it instead.
 
 Children's names, ages and health details are not collected in Stripe. They go on the consent
