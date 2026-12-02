@@ -398,7 +398,11 @@
       //   "Full" instead of taking more bookings for that class (the class list in the
       //   Stripe dropdown should match these names).
       var BOOKING = {
-        links: { term: '', dropin: '', trial: '' },
+        links: {
+          term: 'https://buy.stripe.com/aFafZifsieID8py3FebjW00',
+          dropin: 'https://buy.stripe.com/cNi28sa7Y9oj21aa3CbjW01',
+          trial: 'https://buy.stripe.com/eVq9AU3JA0RNaxG5NmbjW02'
+        },
         classes: [
           // Planned 2 Dec 2026, not booked yet. Fill in and set confirmed: true once each venue is booked.
           { name: 'Family class', ages: 'All ages', day: 'Mondays', time: '4:15pm', venue: 'Better Swiss Cottage', confirmed: false, full: false },
