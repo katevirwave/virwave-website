@@ -106,6 +106,15 @@
     .yg-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--yg-teal); }
     .yg-status { min-height: 1.6em; font-weight: 600; color: var(--yg-ink) !important; margin-top: var(--sp-3) !important; }
 
+    .yg-price { font-size: var(--text-2xl, 1.75rem) !important; font-weight: 600; color: var(--yg-ink) !important; margin: 0 0 var(--sp-2) !important; }
+    .yg-prices .yg-card { display: flex; flex-direction: column; }
+    .yg-prices .yg-btn { margin-top: auto; align-self: flex-start; }
+    .yg-timetable { margin: 0 0 var(--sp-4); }
+    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 12px; padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-slot h3 { font-size: var(--text-lg); margin: 0; }
+    .yg-slot p { margin: 0; font-size: var(--text-base); }
+    .yg-slot .yg-full { font-weight: 600; color: var(--yg-ink); font-size: var(--text-sm); }
+    @media (max-width: 640px) { .yg-slot { grid-template-columns: 1fr; } }
     .yg hr { border: 0; border-top: 1px solid var(--yg-line); margin: var(--sp-16) 0 0; }
   </style>
 </head>
@@ -183,7 +192,36 @@
         <p>Longer journeys, trickier poses, and more breathing games.</p>
       </div>
     </div>
-    <p class="yg-small">Classes start in January 2027 in Camden. Venues, times, and prices are coming soon. <a href="#register">Register interest</a> and you&rsquo;ll hear first.</p>
+
+    <h2 id="book">Book a place</h2>
+    <p class="yg-narrow">Spring term runs from 4 January to 25 March 2027, with no classes in half-term (15&ndash;19 February). Each child books their own place. Grown-ups don&rsquo;t pay.</p>
+    <div class="yg-grid yg-prices">
+      <div class="yg-card">
+        <span class="yg-tag">Best value</span>
+        <h3>Term</h3>
+        <p class="yg-price">&pound;120</p>
+        <p>10 weekly classes, the whole four-lands journey. Includes the VirWave app free for your family until the term ends.</p>
+        <a class="yg-btn" data-book="term" href="#register" hidden data-track="yoga_book_term">Book the term</a>
+      </div>
+      <div class="yg-card">
+        <span class="yg-tag">One class</span>
+        <h3>Drop-in</h3>
+        <p class="yg-price">&pound;15</p>
+        <p>A single class, if there&rsquo;s space.</p>
+        <a class="yg-btn yg-btn--ghost" data-book="dropin" href="#register" hidden data-track="yoga_book_dropin">Book a drop-in</a>
+      </div>
+      <div class="yg-card">
+        <span class="yg-tag">New here</span>
+        <h3>Trial class</h3>
+        <p class="yg-price">&pound;10</p>
+        <p>Your first class, to see if it fits. One per child.</p>
+        <a class="yg-btn yg-btn--ghost" data-book="trial" href="#register" hidden data-track="yoga_book_trial">Book a trial</a>
+      </div>
+    </div>
+    <div id="yg-timetable" class="yg-timetable">
+      <p class="yg-small">Times and venues are being confirmed now. <a href="#register">Register interest</a> and you&rsquo;ll hear first when booking opens.</p>
+    </div>
+    <p class="yg-small yg-narrow">Payments are taken securely by Stripe for VirWave OAM UK Ltd. Before the first class, you&rsquo;ll fill in a short consent and health form for each child. See the <a href="/yoga/booking-terms">booking terms</a>.</p>
 
     <h2 id="journey">Each term is a journey through the four lands</h2>
     <p class="yg-narrow">A term is 10 weeks. Each land brings a new breath and new poses, and every class practises the land at its own level.</p>
@@ -247,7 +285,7 @@
     <div class="yg-grid">
       <div class="yg-card">
         <h3>The VirWave app</h3>
-        <p>The same shapes and breaths, ready for bedtime, the school run, or a wobbly moment.</p>
+        <p>The same shapes and breaths, ready for bedtime, the school run, or a wobbly moment. Families booked for a term get it free until the term ends.</p>
         <div class="yg-actions"><a class="yg-btn yg-btn--ghost" href="/ref" data-track="yoga_app">Get the app</a></div>
       </div>
       <div class="yg-card">
@@ -287,6 +325,14 @@
       <details>
         <summary>What should we bring?</summary>
         <p>Comfy clothes and a water bottle. We do yoga in bare feet or grippy socks.</p>
+      </details>
+      <details>
+        <summary>How does the free app work?</summary>
+        <p>When you book a term, you can give the email of a grown-up&rsquo;s VirWave account. We switch on the full app for that account until the term ends, following the same land and breath as class each fortnight. The app is for ages 13 and up, so it sits with the grown-up and you use it together. If you re-enrol, it carries on.</p>
+      </details>
+      <details>
+        <summary>What if we miss a class?</summary>
+        <p>Let me know and I&rsquo;ll try to fit you into another class that week if there&rsquo;s space. Missed classes aren&rsquo;t refunded. The full details are in the <a href="/yoga/booking-terms">booking terms</a>.</p>
       </details>
       <details>
         <summary>Is it safe?</summary>
@@ -342,6 +388,44 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      'use strict';
+      // ---- VirWave Yoga booking: edit this block to change classes, venues or links. ----
+      // links: Stripe Payment Links on the VirWave OAM UK Ltd account. While a link is
+      //   empty its button stays hidden, so nothing can be bought before it is live.
+      // classes: only entries with confirmed: true are shown. Set full: true to show
+      //   "Full" instead of taking more bookings for that class (the class list in the
+      //   Stripe dropdown should match these names).
+      var BOOKING = {
+        links: { term: '', dropin: '', trial: '' },
+        classes: [
+          // Planned 2 Dec 2026, not booked yet. Fill in and set confirmed: true once each venue is booked.
+          { name: 'Family class', ages: 'All ages', day: 'Mondays', time: '4:15pm', venue: 'Better Swiss Cottage', confirmed: false, full: false },
+          { name: 'Kids', ages: 'Ages 6\u20139', day: 'Thursdays', time: '3:45pm', venue: 'Castlehaven Community Centre', confirmed: false, full: false },
+          { name: 'Little ones', ages: 'Ages 3\u20135', day: 'Saturdays', time: '11:15am', venue: 'Abbey Community Centre', confirmed: false, full: false }
+        ]
+      };
+      var live = BOOKING.classes.filter(function (c) { return c.confirmed; });
+      if (!live.length) return;
+      Object.keys(BOOKING.links).forEach(function (k) {
+        var url = BOOKING.links[k];
+        var btn = document.querySelector('[data-book="' + k + '"]');
+        if (btn && /^https:\/\/buy\.stripe\.com\//.test(url)) { btn.href = url; btn.rel = 'noopener'; btn.hidden = false; }
+      });
+      var box = document.getElementById('yg-timetable');
+      box.textContent = '';
+      live.forEach(function (c) {
+        var row = document.createElement('div'); row.className = 'yg-slot';
+        var info = document.createElement('div');
+        var h = document.createElement('h3'); h.textContent = c.name + ' \u00b7 ' + c.ages;
+        var p = document.createElement('p'); p.textContent = c.day + ', ' + c.time + ' \u00b7 ' + c.venue;
+        info.appendChild(h); info.appendChild(p); row.appendChild(info);
+        if (c.full) { var f = document.createElement('span'); f.className = 'yg-full'; f.textContent = 'Full'; row.appendChild(f); }
+        box.appendChild(row);
+      });
+    })();
+  </script>
   <script src="/assets/js/supabase.js"></script>
   <script>
     (function () {
