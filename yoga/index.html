@@ -106,6 +106,15 @@
     .yg-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--yg-teal); }
     .yg-status { min-height: 1.6em; font-weight: 600; color: var(--yg-ink) !important; margin-top: var(--sp-3) !important; }
 
+    .yg-price { font-size: var(--text-2xl, 1.75rem) !important; font-weight: 600; color: var(--yg-ink) !important; margin: 0 0 var(--sp-2) !important; }
+    .yg-prices .yg-card { display: flex; flex-direction: column; }
+    .yg-prices .yg-btn { margin-top: auto; align-self: flex-start; }
+    .yg-timetable { margin: 0 0 var(--sp-4); }
+    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 12px; padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-slot h3 { font-size: var(--text-lg); margin: 0; }
+    .yg-slot p { margin: 0; font-size: var(--text-base); }
+    .yg-slot .yg-full { font-weight: 600; color: var(--yg-ink); font-size: var(--text-sm); }
+    @media (max-width: 640px) { .yg-slot { grid-template-columns: 1fr; } }
     .yg hr { border: 0; border-top: 1px solid var(--yg-line); margin: var(--sp-16) 0 0; }
   </style>
 </head>
@@ -157,7 +166,7 @@
     </div>
 
     <h2 id="equal">Kids and grown-ups start equal</h2>
-    <p class="yg-narrow">At your first class, everyone hatches as a Seedling: a three-year-old, a nine-year-old, and the mum, dad, or grandparent next to them. There are no levels and no badges. We travel the VirWave lands together, each at our own pace.</p>
+    <p class="yg-narrow">At your first class, everyone hatches as a Seedling: a four-year-old, a twelve-year-old, and the mum, dad, or grandparent next to them. There are no levels and no badges. We travel the VirWave lands together, each at our own pace.</p>
     <ul class="yg-equal">
       <li><strong>The same shape every week</strong>Every class follows the same calm pattern, so children know what comes next.</li>
       <li><strong>Gentle on the senses</strong>Soft music, calm lighting, and a quiet spot to rest whenever someone needs it.</li>
@@ -168,22 +177,48 @@
     <h2 id="classes">Classes</h2>
     <div class="yg-grid">
       <div class="yg-card">
-        <span class="yg-tag">All ages</span>
-        <h3>Family classes</h3>
-        <p>Children and their grown-ups, together on the mat. Everyone is a Seedling, whatever their age.</p>
+        <span class="yg-tag">Ages 4&ndash;12 &middot; kids only</span>
+        <h3>Kids yoga</h3>
+        <p>Playful after-school yoga for children aged 4 to 12, twice a week with a different theme each day. Younger and older children learn side by side, and every pose has an easier and a trickier way. Grown-ups drop off and collect. Up to 12 children.</p>
+        <p><strong>Football yoga</strong> on Tuesdays: balance, strength and breathing for kids who love to play. <strong>Garden yoga</strong> on Thursdays: growing, stretching and noticing, like seeds becoming trees.</p>
       </div>
       <div class="yg-card">
-        <span class="yg-tag">Ages 3&ndash;5</span>
-        <h3>Little ones</h3>
-        <p>Short, playful, and full of movement. A grown-up stays in the room.</p>
-      </div>
-      <div class="yg-card">
-        <span class="yg-tag">Ages 6&ndash;9</span>
-        <h3>Kids</h3>
-        <p>Longer journeys, trickier poses, and more breathing games.</p>
+        <span class="yg-tag">All ages &middot; together</span>
+        <h3>Family yoga</h3>
+        <p>Children and their grown-ups, together on the mat, at the weekend. Everyone is a Seedling, whatever their age.</p>
       </div>
     </div>
-    <p class="yg-small">Classes start in January 2027 in Camden. Venues, times, and prices are coming soon. <a href="#register">Register interest</a> and you&rsquo;ll hear first.</p>
+    </div>
+
+    <h2 id="book">Book a place</h2>
+    <p class="yg-narrow">Spring term runs from 4 January to 25 March 2027, with no classes in half-term (15&ndash;19 February). Each child books their own place. Grown-ups at family yoga don&rsquo;t pay.</p>
+    <div class="yg-grid yg-prices">
+      <div class="yg-card">
+        <span class="yg-tag">Best value</span>
+        <h3>Term</h3>
+        <p class="yg-price">&pound;120</p>
+        <p>10 weekly classes, the whole four-lands journey. Includes the VirWave app free for your family until the term ends.</p>
+        <a class="yg-btn" data-book="term" href="#register" hidden data-track="yoga_book_term">Book the term</a>
+      </div>
+      <div class="yg-card">
+        <span class="yg-tag">One class</span>
+        <h3>Drop-in</h3>
+        <p class="yg-price">&pound;15</p>
+        <p>A single class, if there&rsquo;s space.</p>
+        <a class="yg-btn yg-btn--ghost" data-book="dropin" href="#register" hidden data-track="yoga_book_dropin">Book a drop-in</a>
+      </div>
+      <div class="yg-card">
+        <span class="yg-tag">New here</span>
+        <h3>Trial class</h3>
+        <p class="yg-price">&pound;10</p>
+        <p>Your first class, to see if it fits. One per child.</p>
+        <a class="yg-btn yg-btn--ghost" data-book="trial" href="#register" hidden data-track="yoga_book_trial">Book a trial</a>
+      </div>
+    </div>
+    <div id="yg-timetable" class="yg-timetable">
+      <p class="yg-small">Times and venues are being confirmed now. <a href="#register">Register interest</a> and you&rsquo;ll hear first when booking opens.</p>
+    </div>
+    <p class="yg-small yg-narrow">Payments are taken securely by Stripe for VirWave OAM UK Ltd. Before the first class, you&rsquo;ll fill in a short consent and health form for each child. See the <a href="/yoga/booking-terms">booking terms</a>.</p>
 
     <h2 id="journey">Each term is a journey through the four lands</h2>
     <p class="yg-narrow">A term is 10 weeks. Each land brings a new breath and new poses, and every class practises the land at its own level.</p>
@@ -247,7 +282,7 @@
     <div class="yg-grid">
       <div class="yg-card">
         <h3>The VirWave app</h3>
-        <p>The same shapes and breaths, ready for bedtime, the school run, or a wobbly moment.</p>
+        <p>The same shapes and breaths, ready for bedtime, the school run, or a wobbly moment. Families booked for a term get it free until the term ends.</p>
         <div class="yg-actions"><a class="yg-btn yg-btn--ghost" href="/ref" data-track="yoga_app">Get the app</a></div>
       </div>
       <div class="yg-card">
@@ -274,7 +309,7 @@
     <div class="yg-faq yg-narrow">
       <details>
         <summary>Do grown-ups join in?</summary>
-        <p>In family classes, yes. That&rsquo;s the point: everyone starts as a Seedling. For ages 3&ndash;5, a grown-up stays in the room. For ages 6&ndash;9, grown-ups can drop off.</p>
+        <p>In family yoga, yes. That&rsquo;s the point: everyone starts as a Seedling. Kids yoga is just for the children, so grown-ups drop off and collect.</p>
       </details>
       <details>
         <summary>Does my child need to have done yoga before?</summary>
@@ -287,6 +322,14 @@
       <details>
         <summary>What should we bring?</summary>
         <p>Comfy clothes and a water bottle. We do yoga in bare feet or grippy socks.</p>
+      </details>
+      <details>
+        <summary>How does the free app work?</summary>
+        <p>When you book a term, you can give the email of a grown-up&rsquo;s VirWave account. We switch on the full app for that account until the term ends, following the same land and breath as class each fortnight. The app is for ages 13 and up, so it sits with the grown-up and you use it together. If you re-enrol, it carries on.</p>
+      </details>
+      <details>
+        <summary>What if we miss a class?</summary>
+        <p>Let me know and I&rsquo;ll try to fit you into another class that week if there&rsquo;s space. Missed classes aren&rsquo;t refunded. The full details are in the <a href="/yoga/booking-terms">booking terms</a>.</p>
       </details>
       <details>
         <summary>Is it safe?</summary>
@@ -308,9 +351,9 @@
         <input type="email" id="yg-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="yg-status">
         <fieldset>
           <legend>Which classes interest you? <span style="font-weight:400">(optional)</span></legend>
-          <label class="yg-check"><input type="checkbox" name="classes" value="family"><span>Family classes</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="ages-3-5"><span>Little ones, ages 3&ndash;5</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="ages-6-9"><span>Kids, ages 6&ndash;9</span></label>
+          <label class="yg-check"><input type="checkbox" name="classes" value="kids-football"><span>Kids yoga: Football (Tuesdays), ages 4&ndash;12</span></label>
+          <label class="yg-check"><input type="checkbox" name="classes" value="kids-garden"><span>Kids yoga: Garden (Thursdays), ages 4&ndash;12</span></label>
+          <label class="yg-check"><input type="checkbox" name="classes" value="family"><span>Family yoga</span></label>
           <label class="yg-check"><input type="checkbox" name="classes" value="setting"><span>For my nursery or school</span></label>
         </fieldset>
         <label class="yg-check" for="yg-consent" style="margin-top:var(--sp-4) !important">
@@ -342,6 +385,49 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      'use strict';
+      // ---- VirWave Yoga booking: edit this block to change classes, venues or links. ----
+      // links: Stripe Payment Links on the VirWave OAM UK Ltd account. While a link is
+      //   empty its button stays hidden, so nothing can be bought before it is live.
+      // classes: only entries with confirmed: true are shown. Set full: true to show
+      //   "Full" instead of taking more bookings for that class (the class list in the
+      //   Stripe dropdown should match these names).
+      var BOOKING = {
+        links: {
+          term: 'https://buy.stripe.com/aFafZifsieID8py3FebjW00',
+          dropin: 'https://buy.stripe.com/cNi28sa7Y9oj21aa3CbjW01',
+          trial: 'https://buy.stripe.com/eVq9AU3JA0RNaxG5NmbjW02'
+        },
+        classes: [
+          // Not booked yet. Fill in day, time and venue, then set confirmed: true once each venue is booked.
+          // Names match the "Which class?" options on the Stripe links.
+          { name: 'Kids yoga: Football', ages: 'Ages 4\u201312, kids only', day: 'Tuesdays', time: '4pm', venue: 'Castlehaven Community Centre', confirmed: false, full: false },
+          { name: 'Kids yoga: Garden', ages: 'Ages 4\u201312, kids only', day: 'Thursdays', time: '4pm', venue: 'Castlehaven Community Centre', confirmed: false, full: false },
+          { name: 'Family yoga', ages: 'Kids and grown-ups together', day: 'Sundays', time: 'TBC', venue: 'TBC', confirmed: false, full: false }
+        ]
+      };
+      var live = BOOKING.classes.filter(function (c) { return c.confirmed; });
+      if (!live.length) return;
+      Object.keys(BOOKING.links).forEach(function (k) {
+        var url = BOOKING.links[k];
+        var btn = document.querySelector('[data-book="' + k + '"]');
+        if (btn && /^https:\/\/buy\.stripe\.com\//.test(url)) { btn.href = url; btn.rel = 'noopener'; btn.hidden = false; }
+      });
+      var box = document.getElementById('yg-timetable');
+      box.textContent = '';
+      live.forEach(function (c) {
+        var row = document.createElement('div'); row.className = 'yg-slot';
+        var info = document.createElement('div');
+        var h = document.createElement('h3'); h.textContent = c.name + ' \u00b7 ' + c.ages;
+        var p = document.createElement('p'); p.textContent = c.day + ', ' + c.time + ' \u00b7 ' + c.venue;
+        info.appendChild(h); info.appendChild(p); row.appendChild(info);
+        if (c.full) { var f = document.createElement('span'); f.className = 'yg-full'; f.textContent = 'Full'; row.appendChild(f); }
+        box.appendChild(row);
+      });
+    })();
+  </script>
   <script src="/assets/js/supabase.js"></script>
   <script>
     (function () {
