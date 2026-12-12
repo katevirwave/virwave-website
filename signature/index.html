@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kate's email signature</title>
+<style>
+  body{margin:0;background:#eef0f3;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1d2330}
+  main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+  h1{font-size:24px;margin:0 0 8px}
+  .card{background:#fff;border-radius:12px;padding:24px;margin:20px 0}
+  ol{padding-left:20px}li{margin:6px 0}
+  button{font:600 16px/1 inherit;background:#0a7a6e;color:#fff;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;min-height:44px}
+  #ok{margin-left:12px;color:#0a7a6e;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Kate's email signature</h1>
+  <p>Press the button, then paste into your email settings.</p>
+  <p><button id="copy" type="button">Copy signature</button><span id="ok" role="status"></span></p>
+
+  <div class="card">
+    <!-- SIGNATURE START -->
+    <div id="sig">
+      <table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;color:#222222;">
+        <tr>
+          <td style="padding-right:14px;vertical-align:top;">
+            <img src="https://virwave.com/assets/icon.png" alt="VirWave" width="52" height="52" style="display:block;width:52px;height:52px;border-radius:50%;border:0;">
+          </td>
+          <td style="border-left:2px solid #0a7a6e;padding-left:14px;vertical-align:top;">
+            <strong style="font-size:15px;color:#111111;">Kate Julia</strong><br>
+            <span style="color:#555555;">CEO | Founder, VirWave</span><br>
+            <span style="color:#555555;">Founder, Kithfold AI</span><br>
+            <span style="color:#555555;">Advisor, Lea by Legali</span><br>
+            <a href="https://virwave.com" style="color:#0a7a6e;text-decoration:none;">virwave.com</a> &middot;
+            <a href="mailto:kate@virwave.com" style="color:#0a7a6e;text-decoration:none;">kate@virwave.com</a><br>
+            <a href="https://calendar.app.google/vk5o1BKEx7kGWXPp8" style="color:#0a7a6e;text-decoration:none;">Book a meeting</a>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding-top:16px;">
+            <table cellpadding="0" cellspacing="0" border="0" width="360" style="width:360px;background-color:#0a0f1e;border-radius:12px;">
+              <tr>
+                <td align="center" style="padding:12px 12px 10px;text-align:center;">
+                  <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:1.4px;color:#8a8f99;margin-bottom:4px;">SUPPORTED BY</div>
+                  <img src="https://virwave.com/assets/img/email/ucl-innovation-enterprise.png" alt="UCL Innovation and Enterprise" height="22" style="height:22px;width:auto;vertical-align:middle;margin:5px 8px;border:0;">
+                  <img src="https://virwave.com/assets/img/email/tedx-ucl.png" alt="TEDxUCL" height="20" style="height:20px;width:auto;vertical-align:middle;margin:5px 8px;border:0;"><br>
+                  <img src="https://virwave.com/assets/img/email/fundamentally-children-white.png" alt="Fundamentally Children" height="18" style="height:18px;width:auto;vertical-align:middle;margin:5px 8px;border:0;">
+                  <img src="https://virwave.com/assets/img/email/a4-safety-alliance-white.png" alt="A4 Safety Alliance" height="22" style="height:22px;width:auto;vertical-align:middle;margin:5px 8px;border:0;">
+                  <img src="https://virwave.com/assets/img/email/lea-by-legali.png" alt="Lea by Legali" height="30" style="height:30px;width:auto;vertical-align:middle;margin:5px 8px;border:0;border-radius:6px;"><br>
+                  <img src="https://virwave.com/assets/img/email/kithfold-white.png" alt="Kithfold AI" height="20" style="height:20px;width:auto;vertical-align:middle;margin:5px 8px;border:0;">
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <!-- SIGNATURE END -->
+  </div>
+
+  <div class="card">
+    <strong>Gmail (website)</strong>
+    <ol>
+      <li>Open Gmail, click the gear, then <em>See all settings</em>.</li>
+      <li>On the <em>General</em> tab, scroll to <em>Signature</em>, pick your signature (or <em>Create new</em>).</li>
+      <li>Click in the box, delete the old text, and paste (Cmd + V).</li>
+      <li>Scroll to the bottom and click <em>Save changes</em>.</li>
+    </ol>
+    <strong>Apple Mail (Mac)</strong>
+    <ol>
+      <li>Open this page in Safari and press <em>Copy signature</em>.</li>
+      <li>In Mail, go to <em>Mail &gt; Settings &gt; Signatures</em>, pick your kate@virwave.com account, and select your signature (or press +).</li>
+      <li>Untick <em>Always match my default message font</em>, click in the right-hand box, delete the old text, and paste.</li>
+    </ol>
+    <strong>iPhone Mail</strong>
+    <ol>
+      <li>Open this page in Safari on your iPhone, press <em>Copy signature</em>.</li>
+      <li>Go to <em>Settings &gt; Apps &gt; Mail &gt; Signature</em>, delete the old text and paste. (iPhone may simplify the logo box.)</li>
+    </ol>
+  </div>
+</main>
+<script>
+{
+  const btn = document.getElementById('copy');
+  const ok = document.getElementById('ok');
+  btn.addEventListener('click', async () => {
+    const sig = document.getElementById('sig');
+    try {
+      const html = sig.innerHTML;
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([sig.innerText], { type: 'text/plain' })
+      })]);
+      ok.textContent = 'Copied! Now paste it into your email settings.';
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(sig);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      ok.textContent = 'Selected. Press Cmd + C to copy.';
+    }
+  });
+}
+</script>
+</body>
+</html>
