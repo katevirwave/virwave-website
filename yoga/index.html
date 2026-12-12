@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="base-path" content="/">
 
-  <title>VirWave Yoga: calm, playful yoga for kids and their grown-ups in Camden</title>
-  <meta name="description" content="Calm, playful, sensory-safe yoga for children and their grown-ups, grounded in emotional regulation. Everyone starts as a Seedling. Starting January 2027 in Camden, London.">
+  <title>VirWave Yoga: after-school kids yoga in Camden, NW1</title>
+  <meta name="description" content="Football yoga on Tuesdays and Garden yoga on Thursdays, 3:45 to 5:15pm at Castlehaven, Camden NW1. Kids aged 4 to 12, from 5 January 2027. Trial class £10.">
   <link rel="canonical" href="https://virwave.com/yoga">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VirWave">
-  <meta property="og:title" content="VirWave Yoga: everyone starts as a Seedling">
-  <meta property="og:description" content="Calm, playful, sensory-safe yoga for kids and their grown-ups. Starting January 2027 in Camden, London.">
+  <meta property="og:title" content="Kids yoga after school in Camden">
+  <meta property="og:description" content="Football yoga (Tue) and Garden yoga (Thu) for ages 4 to 12 at Castlehaven, NW1. From 5 January 2027.">
   <meta property="og:url" content="https://virwave.com/yoga">
-  <meta property="og:image" content="https://virwave.com/assets/img/og-default.jpg">
+  <meta property="og:image" content="https://virwave.com/yoga/social/01-announce.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://virwave.com/assets/img/og-default.jpg">
+  <meta name="twitter:image" content="https://virwave.com/yoga/social/01-announce.png">
 
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="/assets/css/styles.css">
@@ -25,102 +25,127 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/assets/js/analytics.js"></script>
 
+  <link rel="preload" href="/assets/fonts/gaegu-700.woff2" as="font" type="font/woff2" crossorigin>
+
   <style>
-    /* Light page: off-white ground, navy text, teal/sky/mint accents.
-       Colours are page-scoped variables so the shared stylesheet is untouched
-       (same pattern as /84). Land colours follow the World of VirWave canon. */
-    body.vw-light {
-      --yg-bg: #FFFDF8; --yg-panel: #F3EEE4; --yg-ink: #14284B; --yg-ink-soft: rgba(20, 40, 75, 0.74);
-      --yg-teal: #0B6E7D; --yg-teal-dark: #08535E; --yg-sky: #8ECDE8; --yg-mint: #8CEBAA; --yg-line: rgba(20, 40, 75, 0.12);
-      --yg-white: #FFFFFF;
-      --yg-sukadam: #3FB27F; --yg-opowatha: #2E8FD6; --yg-kridasar: #F2A33A; --yg-kithkin: #E8604C; --yg-indigo: #7A5BD0;
-      background: var(--yg-bg); color: var(--yg-ink);
+    /* VirWave Yoga: warm, hand-made look that matches the Castlehaven posters.
+       Cream paper, brown ink, terracotta buttons, sky and grass, Kate's own
+       character and pose drawings. Fonts are self-hosted Latin subsets
+       (Gaegu for headings, Nunito for text), so nothing loads from a CDN.
+       Everything is page-scoped so the shared stylesheet is untouched. */
+    @font-face { font-family: 'Gaegu'; src: url('/assets/fonts/gaegu-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Nunito'; src: url('/assets/fonts/nunito-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Nunito'; src: url('/assets/fonts/nunito-800.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+
+    body.vw-yoga {
+      --cream: #FBF4E8; --paper: #FFFCF6; --ink: #3B2F2A; --ink-soft: #5E504A; --terra: #C96A4A; --terra-dark: #A8553A;
+      --grass: #A9C78A; --grass-dark: #8CB26E; --sky: #D6E8EF; --pink: #F4B6C8; --sun: #F0C86E; --line: rgba(59, 47, 42, 0.14);
+      --hand: 'Gaegu', 'Comic Sans MS', cursive; --body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--cream); color: var(--ink); font-family: var(--body);
     }
-    body.vw-light .site-nav, body.vw-light .site-nav.is-scrolled { background: var(--yg-ink); }
-    body.vw-light .site-footer { background: var(--yg-ink); }
+    body.vw-yoga .site-nav, body.vw-yoga .site-nav.is-scrolled { background: var(--ink); }
+    body.vw-yoga .site-footer { background: var(--ink); }
+    body.vw-yoga .site-nav .nav-links a.nav-cta { background: var(--terra); color: #fff !important; box-shadow: none; }
+    body.vw-yoga .site-nav .nav-links a.nav-cta:hover { background: var(--terra-dark); }
 
-    .yg { max-width: 960px; margin: 0 auto; padding: calc(var(--sp-24) + var(--sp-4)) var(--sp-6) var(--sp-16); }
-    .yg-narrow { max-width: 720px; }
-    .yg h1 { font-size: clamp(2.4rem, 6.5vw, 3.8rem); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 var(--sp-4); color: var(--yg-ink); font-weight: 600; }
-    .yg h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.15; margin: var(--sp-16) 0 var(--sp-4); color: var(--yg-ink); font-weight: 600; }
-    .yg h3 { font-size: var(--text-xl); margin: 0 0 var(--sp-2); color: var(--yg-ink); font-weight: 600; }
-    .yg p, .yg li { font-size: var(--text-lg); line-height: 1.6; color: var(--yg-ink-soft); }
+    .yg { padding-bottom: var(--sp-16); }
+    .yg-wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--sp-6); }
+    .yg-narrow { max-width: 680px; }
+    .yg h1, .yg h2 { font-family: var(--hand); font-weight: 700; color: var(--ink); letter-spacing: 0; }
+    .yg h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 0.95; margin: 0 0 var(--sp-4); }
+    .yg h2 { font-size: clamp(2.2rem, 5.5vw, 3rem); line-height: 1; margin: var(--sp-16) 0 var(--sp-4); }
+    .yg h3 { font-family: var(--body); font-size: 1.25rem; font-weight: 800; margin: 0 0 var(--sp-2); color: var(--ink); }
+    .yg p, .yg li { font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft); }
     .yg p { margin: 0 0 var(--sp-4); }
-    .yg ul { margin: 0 0 var(--sp-4); padding-left: var(--sp-6); }
-    .yg a { color: var(--yg-teal); }
-    .yg strong { color: var(--yg-ink); }
+    .yg a { color: var(--terra-dark); }
+    .yg strong { color: var(--ink); font-weight: 800; }
+    .yg-small { font-size: 0.95rem !important; }
 
-    .yg-eyebrow { display: inline-block; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yg-teal); margin: 0 0 var(--sp-4); }
-    .yg-lede { font-size: var(--text-xl) !important; max-width: 640px; }
-    .yg-small { font-size: var(--text-sm) !important; }
+    /* Hero: sky, sun and a grassy hill with the two sisters sitting on it */
+    .yg-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky) 0%, #EAF2EE 70%); padding: calc(var(--sp-24) + var(--sp-4)) 0 0; }
+    .yg-hero::before { content: ""; position: absolute; top: 110px; right: 8%; width: 110px; height: 110px; border-radius: 50%; background: var(--sun); }
+    .yg-hero .yg-wrap { position: relative; text-align: center; }
+    .yg-hello { font-family: var(--hand); font-size: 1.6rem; color: var(--terra); margin: 0 0 var(--sp-2) !important; }
+    .yg-lede { font-size: 1.3rem !important; color: var(--ink) !important; max-width: 560px; margin: 0 auto var(--sp-6) !important; }
+    .yg-hill { position: relative; margin-top: var(--sp-6); height: 300px; }
+    .yg-hill::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 130px; background: var(--grass); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+    .yg-hill img { position: absolute; bottom: 60px; width: 230px; height: auto; z-index: 1; }
+    .yg-hill .yg-dewla { left: calc(50% - 235px); }
+    .yg-hill .yg-leola { left: calc(50% + 5px); }
+    @media (max-width: 640px) { .yg-hill { height: 220px; } .yg-hill img { width: 160px; bottom: 50px; } .yg-hill .yg-dewla { left: calc(50% - 165px); } .yg-hill .yg-leola { left: calc(50% + 5px); } .yg-hero::before { width: 64px; height: 64px; top: 76px; right: -16px; } .yg-hello { padding: 0 48px; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .yg-hill img { animation: yg-breathe 8s ease-in-out infinite; transform-origin: 50% 100%; }
+      .yg-hill .yg-leola { animation-delay: -4s; }
+    }
+    @keyframes yg-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .yg-grassband { background: var(--grass); height: 24px; }
 
-    .yg-shapes { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-8) 0 var(--sp-2); }
-    .yg-shapes svg { width: 44px; height: 44px; }
-    @media (max-width: 640px) { .yg-shapes { gap: var(--sp-2); } .yg-shapes svg { width: 36px; height: 36px; } }
+    .yg-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: center; margin: 0; }
+    .yg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 var(--sp-6); border-radius: 999px; border: 0; background: var(--terra); color: #fff !important; font-weight: 800; font-size: 1.05rem; cursor: pointer; text-decoration: none; font-family: var(--body); }
+    .yg-btn:hover { background: var(--terra-dark); }
+    .yg-btn--ghost { background: var(--paper); color: var(--terra-dark) !important; border: 2px solid var(--terra); }
+    .yg-btn--ghost:hover { background: #fff; }
+    .yg-btn:focus-visible, .yg input:focus-visible, .yg summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-    .yg-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin: var(--sp-6) 0 0; }
-    .yg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--sp-6); border-radius: 999px; border: 0; background: var(--yg-teal); color: var(--yg-white) !important; font-weight: 600; font-size: var(--text-base); cursor: pointer; text-decoration: none; font-family: var(--font); }
-    .yg-btn:hover { background: var(--yg-teal-dark); }
-    .yg-btn--ghost { background: transparent; color: var(--yg-teal) !important; border: 1.5px solid var(--yg-teal); }
-    .yg-btn--ghost:hover { background: var(--yg-panel); }
-    .yg-btn:focus-visible, .yg input:focus-visible, .yg summary:focus-visible { outline: 3px solid var(--yg-sky); outline-offset: 2px; }
+    /* Cards look like the posters: cream paper, dashed stitch border */
+    .yg-card { background: var(--paper); border: 2px dashed var(--line); border-radius: 22px; padding: var(--sp-6); }
+    .yg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--sp-4); margin: var(--sp-6) 0; }
+    .yg-card p:last-child { margin-bottom: 0; }
+    .yg-when { display: inline-block; font-weight: 800; font-size: 0.95rem; color: var(--ink); background: var(--sky); border-radius: 999px; padding: 4px 14px; margin-bottom: var(--sp-3); align-self: flex-start; }
 
-    .yg-card { background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 16px; padding: var(--sp-6); }
-    .yg-panel { background: var(--yg-panel); border-radius: 16px; padding: var(--sp-6) var(--sp-8); margin: var(--sp-6) 0; }
-    .yg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); margin: var(--sp-6) 0; }
-    .yg-grid .yg-card p:last-child { margin-bottom: 0; }
-    .yg-tag { display: inline-block; font-size: var(--text-sm); font-weight: 600; color: var(--yg-teal); margin-bottom: var(--sp-2); }
+    .yg-class { display: flex; flex-direction: column; }
+    .yg-class .yg-art { display: flex; justify-content: center; align-items: flex-end; gap: var(--sp-2); height: 170px; margin: 0 0 var(--sp-4); border-radius: 16px; background: linear-gradient(180deg, #EEF5F0 0 70%, var(--grass) 70% 100%); padding: var(--sp-3) var(--sp-3) 18px; }
+    .yg-class--garden .yg-art { background: linear-gradient(180deg, #FBEFF2 0 70%, var(--grass) 70% 100%); }
+    .yg-class .yg-art img { height: auto; max-height: 130px; width: auto; max-width: 48%; }
+    .yg-class h3 { font-family: var(--hand); font-size: 2.2rem; line-height: 1; }
 
-    .yg-equal { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
-    @media (max-width: 640px) { .yg-equal { grid-template-columns: 1fr; } }
-    .yg-equal li { background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 12px; padding: var(--sp-4); margin: 0; font-size: var(--text-base); }
-    .yg-equal li strong { display: block; margin-bottom: var(--sp-1); font-weight: 600; }
+    .yg-steps { list-style: none; padding: 0; margin: var(--sp-6) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .yg-steps li { background: var(--paper); border: 2px dashed var(--line); border-radius: 22px; padding: var(--sp-4); margin: 0; text-align: center; }
+    .yg-steps img { height: 90px; width: auto; margin: 0 auto var(--sp-2); display: block; }
+    .yg-steps h3 { font-family: var(--hand); font-size: 1.8rem; margin: 0; }
+    .yg-steps p { font-size: 1rem; margin: 0; }
 
-    .yg-steps { list-style: none; padding: 0 !important; counter-reset: step; display: grid; gap: var(--sp-3); }
-    .yg-steps li { counter-increment: step; display: grid; grid-template-columns: 48px 1fr; gap: var(--sp-4); align-items: start; background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 12px; padding: var(--sp-4); margin: 0; }
-    .yg-steps li::before { content: counter(step); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--yg-mint); color: var(--yg-ink); font-weight: 600; font-size: var(--text-lg); }
-    .yg-steps h3 { font-size: var(--text-lg); margin: 0 0 var(--sp-1); }
-    .yg-steps p { margin: 0; font-size: var(--text-base); }
-
-    .yg-journey { list-style: none; padding: 0 !important; display: grid; gap: var(--sp-3); margin: var(--sp-6) 0; }
-    .yg-land { display: grid; grid-template-columns: 64px 1fr; gap: var(--sp-4); align-items: center; background: var(--yg-white); border: 1px solid var(--yg-line); border-left: 6px solid var(--land); border-radius: 12px; padding: var(--sp-4) var(--sp-5, 20px); margin: 0; }
-    .yg-land svg { width: 56px; height: 56px; color: var(--land); }
-    .yg-land .yg-weeks { display: block; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--yg-ink-soft); }
-    .yg-land h3 { margin: var(--sp-1) 0; }
-    .yg-land h3 span { font-weight: 400; color: var(--yg-ink-soft); }
-    .yg-land p { margin: 0; font-size: var(--text-base); }
-    .yg-land .yg-poses { margin-top: var(--sp-1); font-size: var(--text-sm); color: var(--yg-ink); }
-
-    .yg-faq details { background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 12px; padding: 0 var(--sp-4); margin: 0 0 var(--sp-3); }
-    .yg-faq summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 600; font-size: var(--text-lg); color: var(--yg-ink); list-style: none; }
-    .yg-faq summary::-webkit-details-marker { display: none; }
-    .yg-faq summary::after { content: "+"; margin-left: auto; padding-left: var(--sp-4); font-size: var(--text-xl); color: var(--yg-teal); }
-    .yg-faq details[open] summary::after { content: "\2212"; }
-    .yg-faq details p { font-size: var(--text-base); }
-
-    .yg form label { display: block; font-weight: 600; color: var(--yg-ink); margin: var(--sp-4) 0 var(--sp-1); font-size: var(--text-base); }
-    .yg fieldset { border: 0; padding: 0; margin: var(--sp-4) 0 0; }
-    .yg legend { font-weight: 600; color: var(--yg-ink); font-size: var(--text-base); margin-bottom: var(--sp-1); padding: 0; }
-    .yg input[type="text"], .yg input[type="email"] { width: 100%; min-height: 48px; border: 1.5px solid var(--yg-line); border-radius: 12px; padding: 0 var(--sp-4); font-size: var(--text-base); font-family: var(--font); color: var(--yg-ink); background: var(--yg-white); }
-    .yg-check { display: flex !important; gap: var(--sp-3); align-items: flex-start; font-weight: 400 !important; color: var(--yg-ink-soft) !important; margin: var(--sp-2) 0 !important; }
-    .yg-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--yg-teal); }
-    .yg-done { text-align: center; padding: var(--sp-4) 0; outline: none; }
-    .yg-done__title { font-size: 1.35rem; font-weight: 700; color: var(--yg-ink) !important; margin-bottom: var(--sp-2) !important; }
-    .yg-status { min-height: 1.6em; font-weight: 600; color: var(--yg-ink) !important; margin-top: var(--sp-3) !important; }
-
-    .yg-price { font-size: var(--text-2xl, 1.75rem) !important; font-weight: 600; color: var(--yg-ink) !important; margin: 0 0 var(--sp-2) !important; }
+    .yg-price { font-family: var(--hand); font-size: 3rem !important; line-height: 1; font-weight: 700; color: var(--ink) !important; margin: 0 0 var(--sp-2) !important; }
     .yg-prices .yg-card { display: flex; flex-direction: column; }
     .yg-prices .yg-btn { margin-top: auto; align-self: flex-start; }
+    .yg-prices .yg-card--pick { border: 2px solid var(--terra); }
     .yg-timetable { margin: 0 0 var(--sp-4); }
-    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; background: var(--yg-white); border: 1px solid var(--yg-line); border-radius: 12px; padding: var(--sp-4); margin: 0 0 var(--sp-3); }
-    .yg-slot h3 { font-size: var(--text-lg); margin: 0; }
-    .yg-slot p { margin: 0; font-size: var(--text-base); }
-    .yg-slot .yg-full { font-weight: 600; color: var(--yg-ink); font-size: var(--text-sm); }
+    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; background: var(--paper); border: 2px dashed var(--line); border-radius: 16px; padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-slot h3 { font-size: 1.1rem; margin: 0; }
+    .yg-slot p { margin: 0; font-size: 1rem; }
+    .yg-slot .yg-full { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
     @media (max-width: 640px) { .yg-slot { grid-template-columns: 1fr; } }
-    .yg hr { border: 0; border-top: 1px solid var(--yg-line); margin: var(--sp-16) 0 0; }
+
+    .yg-safe { list-style: none; padding: 0; margin: var(--sp-4) 0; display: grid; gap: var(--sp-3); }
+    .yg-safe li { display: flex; gap: var(--sp-3); align-items: flex-start; margin: 0; }
+    .yg-safe li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%; background: var(--grass-dark); }
+
+    .yg-kate { display: grid; grid-template-columns: 180px 1fr; gap: var(--sp-6); align-items: center; }
+    .yg-kate img { width: 180px; height: auto; }
+    @media (max-width: 640px) { .yg-kate { grid-template-columns: 1fr; } .yg-kate img { width: 140px; margin: 0 auto; } }
+
+    .yg-faq details { background: var(--paper); border: 2px dashed var(--line); border-radius: 16px; padding: 0 var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-faq summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--ink); list-style: none; }
+    .yg-faq summary::-webkit-details-marker { display: none; }
+    .yg-faq summary::after { content: "+"; margin-left: auto; padding-left: var(--sp-4); font-size: 1.5rem; color: var(--terra); }
+    .yg-faq details[open] summary::after { content: "\2212"; }
+    .yg-faq details p { font-size: 1rem; }
+
+    .yg form label { display: block; font-weight: 800; color: var(--ink); margin: var(--sp-4) 0 var(--sp-1); font-size: 1rem; }
+    .yg fieldset { border: 0; padding: 0; margin: var(--sp-4) 0 0; }
+    .yg legend { font-weight: 800; color: var(--ink); font-size: 1rem; margin-bottom: var(--sp-1); padding: 0; }
+    .yg input[type="text"], .yg input[type="email"] { width: 100%; min-height: 50px; border: 2px solid var(--line); border-radius: 14px; padding: 0 var(--sp-4); font-size: 1rem; font-family: var(--body); color: var(--ink); background: #fff; }
+    .yg-check { display: flex !important; gap: var(--sp-3); align-items: flex-start; font-weight: 400 !important; color: var(--ink-soft) !important; margin: var(--sp-2) 0 !important; }
+    .yg-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--terra); }
+    .yg form .yg-actions { justify-content: flex-start; margin-top: var(--sp-6); }
+    .yg-done { text-align: center; padding: var(--sp-4) 0; outline: none; }
+    .yg-done__title { font-family: var(--hand); font-size: 2rem; font-weight: 700; color: var(--ink) !important; margin-bottom: var(--sp-2) !important; }
+    .yg-status { min-height: 1.6em; font-weight: 800; color: var(--ink) !important; margin-top: var(--sp-3) !important; }
+    .yg hr { border: 0; border-top: 2px dashed var(--line); margin: var(--sp-16) 0 var(--sp-4); }
   </style>
+
 </head>
-<body class="vw-light">
+<body class="vw-yoga">
 
   <a href="#main-content" class="skip-link">Skip to content</a>
 
@@ -140,237 +165,175 @@
         <li><a href="/yoga" aria-current="page">Yoga</a></li>
         <li><a href="/84">84-day challenge</a></li>
         <li><a href="/account">Account</a></li>
-        <li><a href="#register" class="nav-cta">Register interest</a></li>
+        <li><a href="#book" class="nav-cta">Book a place</a></li>
       </ul>
     </div>
   </nav>
 
+
   <main id="main-content" class="yg">
 
-    <p class="yg-eyebrow">VirWave Yoga &middot; Camden, London &middot; From January 2027</p>
-    <h1>Everyone starts as a&nbsp;Seedling.</h1>
-    <p class="yg-lede">Calm, playful, sensory-safe yoga for children and their grown-ups, grounded in emotional regulation.</p>
-    <p class="yg-narrow">Kids and grown-ups begin in the same place in the VirWave world. Nobody is ahead and nobody is behind. You don&rsquo;t have to be calm to start.</p>
-
-    <div class="yg-shapes" aria-hidden="true">
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-sukadam)" stroke-width="6" stroke-linejoin="round"><polygon points="50,10 88,37 74,85 26,85 12,37"/></svg>
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-sukadam)" stroke-width="6" stroke-linejoin="round"><polygon points="92,50 71,87 29,87 8,50 29,14 71,14"/></svg>
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-opowatha)" stroke-width="6"><ellipse cx="50" cy="50" rx="38" ry="25"/></svg>
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-opowatha)" stroke-width="6"><circle cx="50" cy="50" r="40"/></svg>
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-opowatha)" stroke-width="6" stroke-linejoin="round"><path d="M 5,50 C 18,20 32,20 50,50 C 68,80 82,80 95,50 L 95,55 C 82,85 68,85 50,55 C 32,25 18,25 5,55 Z"/></svg>
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-kridasar)" stroke-width="6" stroke-linejoin="round"><polygon points="50,6 61,35 92,34 68,56 76,83 50,68 24,83 32,56 8,34 39,35"/></svg>
-      <svg viewBox="0 0 100 100" fill="none" stroke="var(--yg-kithkin)" stroke-width="6" stroke-linejoin="round"><polygon points="50,8 8,88 92,88"/></svg>
-    </div>
-
-    <div class="yg-actions">
-      <a class="yg-btn" href="#register" data-track="yoga_register_hero">Register interest</a>
-      <a class="yg-btn yg-btn--ghost" href="#settings" data-track="yoga_settings_hero">For nurseries and schools</a>
-    </div>
-
-    <h2 id="equal">Kids and grown-ups start equal</h2>
-    <p class="yg-narrow">At your first class, everyone hatches as a Seedling: a four-year-old, a twelve-year-old, and the mum, dad, or grandparent next to them. There are no levels and no badges. We travel the VirWave lands together, each at our own pace.</p>
-    <ul class="yg-equal">
-      <li><strong>The same shape every week</strong>Every class follows the same calm pattern, so children know what comes next.</li>
-      <li><strong>Gentle on the senses</strong>Soft music, calm lighting, and a quiet spot to rest whenever someone needs it.</li>
-      <li><strong>A seated version of every pose</strong>Everyone can take part, from the floor or from a chair.</li>
-      <li><strong>Joining in looks different for everyone</strong>Moving, watching, and resting all count.</li>
-    </ul>
-
-    <h2 id="classes">Classes</h2>
-    <div class="yg-grid">
-      <div class="yg-card">
-        <span class="yg-tag">Ages 4&ndash;12 &middot; kids only</span>
-        <h3>Kids yoga</h3>
-        <p>Playful after-school yoga for children aged 4 to 12, twice a week with a different theme each day. Younger and older children learn side by side, and every pose has an easier and a trickier way. Grown-ups drop off and collect. Up to 12 children.</p>
-        <p><strong>Football yoga</strong> on Tuesdays: balance, strength and breathing for kids who love to play. <strong>Garden yoga</strong> on Thursdays: growing, stretching and noticing, like seeds becoming trees.</p>
-      </div>
-      <div class="yg-card">
-        <span class="yg-tag">All ages &middot; together</span>
-        <h3>Family yoga</h3>
-        <p>Children and their grown-ups, together on the mat, at the weekend. Everyone is a Seedling, whatever their age.</p>
-      </div>
-    </div>
-    </div>
-
-    <h2 id="book">Book a place</h2>
-    <p class="yg-narrow">Spring term runs from 4 January to 25 March 2027, with no classes in half-term (15&ndash;19 February). Each child books their own place. Grown-ups at family yoga don&rsquo;t pay.</p>
-    <div class="yg-grid yg-prices">
-      <div class="yg-card">
-        <span class="yg-tag">Best value</span>
-        <h3>Term</h3>
-        <p class="yg-price">&pound;120</p>
-        <p>11 weekly classes, the whole four-lands journey. Includes the VirWave app free for your family until the term ends.</p>
-        <a class="yg-btn" data-book="term" href="#register" hidden data-track="yoga_book_term">Book the term</a>
-      </div>
-      <div class="yg-card">
-        <span class="yg-tag">One class</span>
-        <h3>Drop-in</h3>
-        <p class="yg-price">&pound;15</p>
-        <p>A single class, if there&rsquo;s space.</p>
-        <a class="yg-btn yg-btn--ghost" data-book="dropin" href="#register" hidden data-track="yoga_book_dropin">Book a drop-in</a>
-      </div>
-      <div class="yg-card">
-        <span class="yg-tag">New here</span>
-        <h3>Trial class</h3>
-        <p class="yg-price">&pound;10</p>
-        <p>Your first class, to see if it fits. One per child.</p>
-        <a class="yg-btn yg-btn--ghost" data-book="trial" href="#register" hidden data-track="yoga_book_trial">Book a trial</a>
-      </div>
-    </div>
-    <div id="yg-timetable" class="yg-timetable">
-      <p class="yg-small">Times and venues are being confirmed now. <a href="#register">Register interest</a> and you&rsquo;ll hear first when booking opens.</p>
-    </div>
-    <p class="yg-small yg-narrow">Payments are taken securely by Stripe for VirWave OAM UK Ltd. Before the first class, you&rsquo;ll fill in a short consent and health form for each child. See the <a href="/yoga/booking-terms">booking terms</a>.</p>
-
-    <h2 id="journey">Each term is a journey through the four lands</h2>
-    <p class="yg-narrow">A term is 10 weeks. Each land brings a new breath and new poses, and every class practises the land at its own level.</p>
-    <ol class="yg-journey">
-      <li class="yg-land" style="--land: var(--yg-sukadam)">
-        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><polygon points="50,10 88,37 74,85 26,85 12,37"/></svg>
-        <div>
-          <span class="yg-weeks">Weeks 1&ndash;2</span>
-          <h3>Sukadam <span>&middot; Rooted</span></h3>
-          <p>Home, where everyone feels safe. We find our feet and our breath.</p>
-          <p class="yg-poses">Mountain, tree, and child&rsquo;s pose</p>
-        </div>
-      </li>
-      <li class="yg-land" style="--land: var(--yg-opowatha)">
-        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="25"/></svg>
-        <div>
-          <span class="yg-weeks">Weeks 3&ndash;4</span>
-          <h3>Opowatha <span>&middot; Naming</span></h3>
-          <p>The land of rivers and reflection. We ask each other, &ldquo;What colour are you?&rdquo;</p>
-          <p class="yg-poses">Cat and cow</p>
-        </div>
-      </li>
-      <li class="yg-land" style="--land: var(--yg-kridasar)">
-        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><polygon points="50,6 61,35 92,34 68,56 76,83 50,68 24,83 32,56 8,34 39,35"/></svg>
-        <div>
-          <span class="yg-weeks">Weeks 5&ndash;6</span>
-          <h3>Kridasar <span>&middot; Reaching</span></h3>
-          <p>The land of joy and play. We stretch, reach, and wiggle.</p>
-          <p class="yg-poses">Downward dog and happy baby</p>
-        </div>
-      </li>
-      <li class="yg-land" style="--land: var(--yg-kithkin)">
-        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><polygon points="50,8 8,88 92,88"/></svg>
-        <div>
-          <span class="yg-weeks">Weeks 7&ndash;8</span>
-          <h3>Kithkin <span>&middot; Brave</span></h3>
-          <p>The land of courage. We feel strong and find our brave.</p>
-          <p class="yg-poses">Plank and upward dog</p>
-        </div>
-      </li>
-      <li class="yg-land" style="--land: var(--yg-indigo)">
-        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg>
-        <div>
-          <span class="yg-weeks">Weeks 9&ndash;10</span>
-          <h3>All four lands</h3>
-          <p>We travel the whole map, and grown-ups join the last class to celebrate.</p>
-          <p class="yg-poses">Lotus, plus everyone&rsquo;s favourites</p>
-        </div>
-      </li>
-    </ol>
-
-    <h2 id="class">What a class looks like</h2>
-    <ol class="yg-steps">
-      <li><div><h3>Arrive</h3><p>We settle in and ask, &ldquo;What colour are you today?&rdquo; Every colour is welcome.</p></div></li>
-      <li><div><h3>Breathe</h3><p>We trace a shape with a finger and breathe along with it.</p></div></li>
-      <li><div><h3>Move</h3><p>Poses and games from this week&rsquo;s land.</p></div></li>
-      <li><div><h3>Rest</h3><p>We lie down, slow our breathing, and check in again: &ldquo;What colour are you now?&rdquo;</p></div></li>
-    </ol>
-
-    <h2 id="home">Keep going at home</h2>
-    <div class="yg-grid">
-      <div class="yg-card">
-        <h3>The VirWave app</h3>
-        <p>The same shapes and breaths, ready for bedtime, the school run, or a wobbly moment. Families booked for a term get it free until the term ends.</p>
-        <div class="yg-actions"><a class="yg-btn yg-btn--ghost" href="/ref" data-track="yoga_app">Get the app</a></div>
-      </div>
-      <div class="yg-card">
-        <h3>A VirWave yoga book</h3>
-        <p>A picture book of the same poses is on its way, so you can practise together at home.</p>
-      </div>
-    </div>
-
-    <h2 id="settings">For nurseries and schools</h2>
-    <div class="yg-panel">
-      <p>VirWave Yoga can come to you. Sessions follow the same four-lands journey and fit nurseries, primary schools, and after-school clubs.</p>
-      <div class="yg-actions" style="margin-top:0">
-        <a class="yg-btn" href="mailto:info@virwave.com?subject=VirWave%20Yoga%20for%20our%20setting" data-track="yoga_settings_email">Email us about your setting</a>
-      </div>
-    </div>
-
-    <h2 id="kate">Hi, I&rsquo;m Kate</h2>
-    <div class="yg-narrow">
-      <p>I&rsquo;m a yoga teacher and the founder of VirWave, and I build the VirWave app. I taught at a yoga studio in Detroit for two years, taught private clients for six years, and taught yoga at Wayne State University. I&rsquo;m a registered RYT-200 teacher and trained in children&rsquo;s yoga with Kidding Around Yoga.</p>
-      <p>I&rsquo;ve given two TEDx talks called <em>The Myth of Calm</em>. Everyone kept telling me to calm down, and nobody ever told me how. These classes are the how, for kids and grown-ups together.</p>
-    </div>
-
-    <h2 id="faq">Questions</h2>
-    <div class="yg-faq yg-narrow">
-      <details>
-        <summary>Do grown-ups join in?</summary>
-        <p>In family yoga, yes. That&rsquo;s the point: everyone starts as a Seedling. Kids yoga is just for the children, so grown-ups drop off and collect.</p>
-      </details>
-      <details>
-        <summary>Does my child need to have done yoga before?</summary>
-        <p>No. Everyone starts at the beginning.</p>
-      </details>
-      <details>
-        <summary>What if my child doesn&rsquo;t want to join in?</summary>
-        <p>That&rsquo;s okay. They can watch, rest in the quiet spot, or join in when they&rsquo;re ready. Every pose also has a seated version.</p>
-      </details>
-      <details>
-        <summary>What should we bring?</summary>
-        <p>Comfy clothes and a water bottle. We do yoga in bare feet or grippy socks.</p>
-      </details>
-      <details>
-        <summary>How does the free app work?</summary>
-        <p>When you book a term, you can give the email of a grown-up&rsquo;s VirWave account. We switch on the full app for that account until the term ends, following the same land and breath as class each fortnight. The app is for ages 13 and up, so it sits with the grown-up and you use it together. If you re-enrol, it carries on.</p>
-      </details>
-      <details>
-        <summary>What if we miss a class?</summary>
-        <p>Let me know and I&rsquo;ll try to fit you into another class that week if there&rsquo;s space. Missed classes aren&rsquo;t refunded. The full details are in the <a href="/yoga/booking-terms">booking terms</a>.</p>
-      </details>
-      <details>
-        <summary>Is it safe?</summary>
-        <p>Yes. Before classes start, every VirWave Yoga teacher is DBS-checked and insured, and every class follows a written safeguarding policy.</p>
-      </details>
-      <details>
-        <summary>Is this therapy?</summary>
-        <p>No. VirWave Yoga is movement, breathing, and play for everyday wellbeing. It isn&rsquo;t medical care or therapy.</p>
-      </details>
-    </div>
-
-    <h2 id="register">Register interest</h2>
-    <div class="yg-card yg-narrow">
-      <p>Leave your email and I&rsquo;ll let you know when times and venues are confirmed, before anyone else.</p>
-      <form id="yg-form" novalidate>
-        <label for="yg-name">First name <span style="font-weight:400">(optional)</span></label>
-        <input type="text" id="yg-name" name="name" autocomplete="given-name" maxlength="80">
-        <label for="yg-email">Email</label>
-        <input type="email" id="yg-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="yg-status">
-        <fieldset>
-          <legend>Which classes interest you? <span style="font-weight:400">(optional)</span></legend>
-          <label class="yg-check"><input type="checkbox" name="classes" value="kids-football"><span>Kids yoga: Football (Tuesdays), ages 4&ndash;12</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="kids-garden"><span>Kids yoga: Garden (Thursdays), ages 4&ndash;12</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="family"><span>Family yoga</span></label>
-          <label class="yg-check"><input type="checkbox" name="classes" value="setting"><span>For my nursery or school</span></label>
-        </fieldset>
-        <label class="yg-check" for="yg-consent" style="margin-top:var(--sp-4) !important">
-          <input type="checkbox" id="yg-consent" required>
-          <span>Email me when VirWave Yoga classes open, and occasional VirWave news. I can unsubscribe at any time. See the <a href="/privacy/">privacy policy</a>.</span>
-        </label>
+    <section class="yg-hero">
+      <div class="yg-wrap">
+        <p class="yg-hello">VirWave Yoga &middot; Camden, NW1</p>
+        <h1>Kids yoga after school</h1>
+        <p class="yg-lede">Stretch, play and breathe with Dewla and Leola. For kids aged 4 to 12 at Castlehaven, starting Tuesday 5&nbsp;January.</p>
         <div class="yg-actions">
-          <button type="submit" class="yg-btn" id="yg-submit" data-track="yoga_register_submit">Register interest</button>
+          <a class="yg-btn" href="#book" data-track="yoga_book_hero">Book a place</a>
+          <a class="yg-btn yg-btn--ghost" href="#classes" data-track="yoga_classes_hero">See the classes</a>
         </div>
-        <p class="yg-status" id="yg-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
+        <div class="yg-hill" aria-hidden="true">
+          <img class="yg-dewla" src="/assets/img/yoga/dewla.webp" alt="" width="420" height="420">
+          <img class="yg-leola" src="/assets/img/yoga/leola.webp" alt="" width="420" height="420">
+        </div>
+      </div>
+    </section>
+    <div class="yg-grassband" aria-hidden="true"></div>
 
-    <hr>
-    <p class="yg-small yg-narrow">VirWave Yoga is for movement, breathing, and play. It isn&rsquo;t medical care or a crisis service. If anyone feels lightheaded while breathing, stop and breathe normally.</p>
+    <div class="yg-wrap">
+
+      <h2 id="classes">Two classes a week</h2>
+      <p class="yg-narrow">Same kids, same calm room, a different theme each day. Come to one or both.</p>
+      <div class="yg-grid">
+        <div class="yg-card yg-class">
+          <div class="yg-art" aria-hidden="true">
+            <img src="/assets/img/yoga/pose-downward-dog.webp" alt="" width="360" height="359">
+            <img src="/assets/img/yoga/pose-mountain.webp" alt="" width="360" height="368">
+          </div>
+          <span class="yg-when">Tuesdays &middot; 3:45 to 5:15pm</span>
+          <h3>Football yoga</h3>
+          <p>Balance, strength and big breaths, with a football twist. Great for kids who love to run about.</p>
+        </div>
+        <div class="yg-card yg-class yg-class--garden">
+          <div class="yg-art" aria-hidden="true">
+            <img src="/assets/img/yoga/pose-tree.webp" alt="" width="360" height="369">
+            <img src="/assets/img/yoga/pose-childs.webp" alt="" width="360" height="252">
+          </div>
+          <span class="yg-when">Thursdays &middot; 3:45 to 5:15pm</span>
+          <h3>Garden yoga</h3>
+          <p>Grow tall like trees, curl up like seeds, and breathe with the garden.</p>
+        </div>
+      </div>
+      <p class="yg-narrow">Kids only, ages 4 to 12, up to 12 children. Drop off and pick up at Castlehaven, 23 Castlehaven Road, NW1.</p>
+
+      <h2 id="class">What happens in class</h2>
+      <ol class="yg-steps">
+        <li><img src="/assets/img/yoga/pose-lotus.webp" alt="" width="360" height="334"><h3>Arrive</h3><p>&ldquo;What colour are you today?&rdquo; Every colour is welcome.</p></li>
+        <li><img src="/assets/img/yoga/pose-cow.webp" alt="" width="360" height="330"><h3>Breathe</h3><p>Trace a shape with a finger and breathe along with it.</p></li>
+        <li><img src="/assets/img/yoga/pose-plank.webp" alt="" width="360" height="215"><h3>Move</h3><p>Poses and games, with an easier and a trickier way to try each one.</p></li>
+        <li><img src="/assets/img/yoga/pose-childs.webp" alt="" width="360" height="252"><h3>Rest</h3><p>Lie down, slow down, and check in: &ldquo;What colour are you now?&rdquo;</p></li>
+      </ol>
+
+      <h2 id="book">Book a place</h2>
+      <p class="yg-narrow">Spring term is 5 January to 25 March, with a half-term break 15 to 19 February. Each child books their own place.</p>
+      <div class="yg-grid yg-prices">
+        <div class="yg-card">
+          <span class="yg-when">New here?</span>
+          <h3>Trial class</h3>
+          <p class="yg-price">&pound;10</p>
+          <p>Come once and see how it feels. One per child.</p>
+          <a class="yg-btn yg-btn--ghost" data-book="trial" href="#register" hidden data-track="yoga_book_trial">Book a trial</a>
+        </div>
+        <div class="yg-card yg-card--pick">
+          <span class="yg-when">Best value</span>
+          <h3>Whole term</h3>
+          <p class="yg-price">&pound;120</p>
+          <p>11 weekly classes, plus the VirWave app free for your family until the term ends.</p>
+          <a class="yg-btn" data-book="term" href="#register" hidden data-track="yoga_book_term">Book the term</a>
+        </div>
+        <div class="yg-card">
+          <span class="yg-when">One class</span>
+          <h3>Drop-in</h3>
+          <p class="yg-price">&pound;15</p>
+          <p>A single class, when there&rsquo;s space.</p>
+          <a class="yg-btn yg-btn--ghost" data-book="dropin" href="#register" hidden data-track="yoga_book_dropin">Book a drop-in</a>
+        </div>
+      </div>
+      <div id="yg-timetable" class="yg-timetable">
+        <p class="yg-small">Times are being confirmed now. <a href="#register">Leave your email</a> and you&rsquo;ll hear first when booking opens.</p>
+      </div>
+      <p class="yg-small yg-narrow">Payments go securely through Stripe to VirWave OAM UK Ltd. See the <a href="/yoga/booking-terms">booking terms</a>.</p>
+
+      <h2 id="family">Family yoga, coming soon</h2>
+      <div class="yg-card yg-narrow">
+        <p>Grown-ups and kids on the mat together, on Sundays. Grown-ups come free. I&rsquo;m finding the right room now, so <a href="#register">leave your email</a> and you&rsquo;ll be the first to know.</p>
+      </div>
+
+      <h2 id="safe">Safe and looked after</h2>
+      <ul class="yg-safe yg-narrow">
+        <li>Children go home only with a grown-up you&rsquo;ve named on their form.</li>
+        <li>Every teacher is DBS-checked and insured, and every class follows a written safeguarding policy.</li>
+        <li>Before the first class you&rsquo;ll fill in a short consent and health form for each child.</li>
+        <li>There&rsquo;s a quiet spot to rest whenever anyone needs it, and every pose has a seated version.</li>
+      </ul>
+
+      <h2 id="kate">Hi, I'm Kate</h2>
+      <div class="yg-kate">
+        <img src="/assets/img/yoga/leola.webp" alt="Leola, one of the VirWave sisters" width="420" height="420">
+        <div>
+          <p>I&rsquo;m a 200-hour trained yoga teacher, trained in kids yoga with Kidding Around Yoga and in pre and postnatal yoga. I taught at a studio in Detroit for two years, taught private clients for six, and taught yoga at Wayne State University.</p>
+          <p>I&rsquo;ve given two TEDx talks called <em>The Myth of Calm</em>. Everyone kept telling me to calm down, and nobody told me how. These classes are the how.</p>
+          <p>Dewla and Leola are sisters from VirWave, the breathing app and game I make. They come to class too.</p>
+        </div>
+      </div>
+
+      <h2 id="faq">Questions</h2>
+      <div class="yg-faq yg-narrow">
+        <details>
+          <summary>Is it okay if my child is new to yoga?</summary>
+          <p>Yes. Everyone starts at the beginning.</p>
+        </details>
+        <details>
+          <summary>What if my child just wants to watch?</summary>
+          <p>That&rsquo;s fine. They can watch, rest in the quiet spot, or join in when they&rsquo;re ready.</p>
+        </details>
+        <details>
+          <summary>What should we bring?</summary>
+          <p>Comfy clothes and a water bottle. We do yoga in bare feet or grippy socks.</p>
+        </details>
+        <details>
+          <summary>What if we miss a class?</summary>
+          <p>Let me know and I&rsquo;ll try to fit you into the other class that week if there&rsquo;s space. Missed classes are not refunded. The details are in the <a href="/yoga/booking-terms">booking terms</a>.</p>
+        </details>
+        <details>
+          <summary>How does the free app work?</summary>
+          <p>When you book a term, give the email of a grown-up&rsquo;s VirWave account and I&rsquo;ll switch on the full app for it until the term ends. It has the same shapes and breaths we use in class, for bedtime or the school run. The app sits with the grown-up (it&rsquo;s for ages 13 and up), so you use it together. <a href="/ref" data-track="yoga_app">Get the app</a>.</p>
+        </details>
+        <details>
+          <summary>Can you come to our nursery or school?</summary>
+          <p>Yes. <a href="mailto:info@virwave.com?subject=VirWave%20Yoga%20for%20our%20setting" data-track="yoga_settings_email">Email me</a> and we can find a time that works for you.</p>
+        </details>
+      </div>
+
+      <h2 id="register">Stay in touch</h2>
+      <div class="yg-card yg-narrow">
+        <p>Leave your email and I&rsquo;ll tell you when Family yoga and new classes open.</p>
+        <form id="yg-form" novalidate>
+          <label for="yg-name">First name <span style="font-weight:400">(optional)</span></label>
+          <input type="text" id="yg-name" name="name" autocomplete="given-name" maxlength="80">
+          <label for="yg-email">Email</label>
+          <input type="email" id="yg-email" name="email" autocomplete="email" required maxlength="254" aria-describedby="yg-status">
+          <fieldset>
+            <legend>Which classes interest you? <span style="font-weight:400">(optional)</span></legend>
+            <label class="yg-check"><input type="checkbox" name="classes" value="kids-football"><span>Football yoga (Tuesdays), ages 4&ndash;12</span></label>
+            <label class="yg-check"><input type="checkbox" name="classes" value="kids-garden"><span>Garden yoga (Thursdays), ages 4&ndash;12</span></label>
+            <label class="yg-check"><input type="checkbox" name="classes" value="family"><span>Family yoga (Sundays)</span></label>
+            <label class="yg-check"><input type="checkbox" name="classes" value="setting"><span>For my nursery or school</span></label>
+          </fieldset>
+          <label class="yg-check" for="yg-consent" style="margin-top:var(--sp-4) !important">
+            <input type="checkbox" id="yg-consent" required>
+            <span>Email me when VirWave Yoga classes open, and occasional VirWave news. I can unsubscribe at any time. See the <a href="/privacy/">privacy policy</a>.</span>
+          </label>
+          <div class="yg-actions">
+            <button type="submit" class="yg-btn" id="yg-submit" data-track="yoga_register_submit">Keep me posted</button>
+          </div>
+          <p class="yg-status" id="yg-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <hr>
+      <p class="yg-small yg-narrow">VirWave Yoga is movement, breathing and play for everyday wellbeing. If anyone feels lightheaded while breathing, we pause and breathe normally.</p>
+    </div>
   </main>
 
   <footer class="site-footer">
