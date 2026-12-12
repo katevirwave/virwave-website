@@ -100,8 +100,8 @@
     .yg-class h3 { font-family: var(--hand); font-size: 2.2rem; line-height: 1; }
 
     .yg-steps { list-style: none; padding: 0; margin: var(--sp-6) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
-    .yg-steps li { background: var(--paper); border: 2px dashed var(--line); border-radius: 22px; padding: var(--sp-4); margin: 0; text-align: center; }
-    .yg-steps img { height: 90px; width: auto; margin: 0 auto var(--sp-2); display: block; }
+    .yg-steps li { padding: var(--sp-2); margin: 0; text-align: center; }
+    .yg-steps img { height: 110px; width: auto; margin: 0 auto var(--sp-2); display: block; }
     .yg-steps h3 { font-family: var(--hand); font-size: 1.8rem; margin: 0; }
     .yg-steps p { font-size: 1rem; margin: 0; }
 
@@ -110,7 +110,7 @@
     .yg-prices .yg-btn { margin-top: auto; align-self: flex-start; }
     .yg-prices .yg-card--pick { border: 2px solid var(--terra); }
     .yg-timetable { margin: 0 0 var(--sp-4); }
-    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; background: var(--paper); border: 2px dashed var(--line); border-radius: 16px; padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; border-left: 4px solid var(--grass-dark); padding: var(--sp-1) var(--sp-4); margin: 0 0 var(--sp-3); }
     .yg-slot h3 { font-size: 1.1rem; margin: 0; }
     .yg-slot p { margin: 0; font-size: 1rem; }
     .yg-slot .yg-full { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
@@ -120,11 +120,19 @@
     .yg-safe li { display: flex; gap: var(--sp-3); align-items: flex-start; margin: 0; }
     .yg-safe li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%; background: var(--grass-dark); }
 
-    .yg-kate { display: grid; grid-template-columns: 180px 1fr; gap: var(--sp-6); align-items: center; }
-    .yg-kate img { width: 180px; height: auto; }
-    @media (max-width: 640px) { .yg-kate { grid-template-columns: 1fr; } .yg-kate img { width: 140px; margin: 0 auto; } }
+    .yg-band { margin: var(--sp-16) 0 0; padding: var(--sp-4) 0 var(--sp-12); }
+    .yg-band > .yg-wrap > h2:first-child { margin-top: var(--sp-8); }
+    .yg-band + .yg-band { margin-top: 0; }
+    .yg-band--green { background: #E6EFD9; }
+    .yg-band--sky { background: var(--sky); }
+    .yg-band + .yg-wrap > h2:first-child { margin-top: var(--sp-12); }
+    .yg-photo { width: 200px; height: 200px; border-radius: 50%; background: var(--paper); border: 3px solid var(--paper); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--hand); font-size: 1.5rem; color: var(--terra); position: relative; }
+    .yg-photo img { width: 170px !important; margin-top: 24px; }
+    .yg-kate { display: grid; grid-template-columns: 240px 1fr; gap: var(--sp-6); align-items: center; }
+    .yg-kate img { height: auto; }
+    @media (max-width: 640px) { .yg-kate { grid-template-columns: 1fr; justify-items: center; } }
 
-    .yg-faq details { background: var(--paper); border: 2px dashed var(--line); border-radius: 16px; padding: 0 var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-faq details { border-bottom: 2px dashed var(--line); padding: 0 var(--sp-1); margin: 0; }
     .yg-faq summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--ink); list-style: none; }
     .yg-faq summary::-webkit-details-marker { display: none; }
     .yg-faq summary::after { content: "+"; margin-left: auto; padding-left: var(--sp-4); font-size: 1.5rem; color: var(--terra); }
@@ -255,10 +263,12 @@
       <p class="yg-small yg-narrow">Payments go securely through Stripe to VirWave OAM UK Ltd. See the <a href="/yoga/booking-terms">booking terms</a>.</p>
 
       <h2 id="family">Family yoga, coming soon</h2>
-      <div class="yg-card yg-narrow">
+      <div class="yg-narrow">
         <p>Grown-ups and kids on the mat together, on Sundays. Grown-ups come free. I&rsquo;m finding the right room now, so <a href="#register">leave your email</a> and you&rsquo;ll be the first to know.</p>
       </div>
 
+    </div>
+    <section class="yg-band yg-band--green"><div class="yg-wrap">
       <h2 id="safe">Safe and looked after</h2>
       <ul class="yg-safe yg-narrow">
         <li>Children go home only with a grown-up you&rsquo;ve named on their form.</li>
@@ -267,9 +277,11 @@
         <li>There&rsquo;s a quiet spot to rest whenever anyone needs it, and every pose has a seated version.</li>
       </ul>
 
+    </div></section>
+    <section class="yg-band yg-band--sky"><div class="yg-wrap">
       <h2 id="kate">Hi, I'm Kate</h2>
       <div class="yg-kate">
-        <img src="/assets/img/yoga/leola.webp" alt="Leola, one of the VirWave sisters" width="420" height="420">
+        <div class="yg-photo"><!-- Swap in Kate's photo here when she sends one. --><img src="/assets/img/yoga/leola.webp" alt="Leola, one of the VirWave sisters" width="420" height="420"></div>
         <div>
           <p>I&rsquo;m a 200-hour trained yoga teacher, trained in kids yoga with Kidding Around Yoga and in pre and postnatal yoga. I taught at a studio in Detroit for two years, taught private clients for six, and taught yoga at Wayne State University.</p>
           <p>I&rsquo;ve given two TEDx talks called <em>The Myth of Calm</em>. Everyone kept telling me to calm down, and nobody told me how. These classes are the how.</p>
@@ -277,6 +289,8 @@
         </div>
       </div>
 
+    </div></section>
+    <div class="yg-wrap">
       <h2 id="faq">Questions</h2>
       <div class="yg-faq yg-narrow">
         <details>
