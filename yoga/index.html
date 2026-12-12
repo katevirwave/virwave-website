@@ -104,6 +104,8 @@
     .yg input[type="text"], .yg input[type="email"] { width: 100%; min-height: 48px; border: 1.5px solid var(--yg-line); border-radius: 12px; padding: 0 var(--sp-4); font-size: var(--text-base); font-family: var(--font); color: var(--yg-ink); background: var(--yg-white); }
     .yg-check { display: flex !important; gap: var(--sp-3); align-items: flex-start; font-weight: 400 !important; color: var(--yg-ink-soft) !important; margin: var(--sp-2) 0 !important; }
     .yg-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--yg-teal); }
+    .yg-done { text-align: center; padding: var(--sp-4) 0; outline: none; }
+    .yg-done__title { font-size: 1.35rem; font-weight: 700; color: var(--yg-ink) !important; margin-bottom: var(--sp-2) !important; }
     .yg-status { min-height: 1.6em; font-weight: 600; color: var(--yg-ink) !important; margin-top: var(--sp-3) !important; }
 
     .yg-price { font-size: var(--text-2xl, 1.75rem) !important; font-weight: 600; color: var(--yg-ink) !important; margin: 0 0 var(--sp-2) !important; }
@@ -443,8 +445,8 @@
         var name = document.getElementById('yg-name').value.trim().slice(0, 80);
         var consent = document.getElementById('yg-consent').checked;
         var classes = Array.prototype.map.call(form.querySelectorAll('input[name="classes"]:checked'), function (el) { return el.value; });
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please check your email address.'; return; }
-        if (!consent) { status.textContent = 'Please tick the box so I can email you when classes open.'; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please check your email address.'; status.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        if (!consent) { status.textContent = 'Please tick the box so I can email you when classes open.'; status.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         btn.disabled = true; status.textContent = 'Sending…';
         var row = {
           email: email,
@@ -463,12 +465,23 @@
         btn.disabled = false;
         if (result.ok) {
           form.reset();
-          status.textContent = 'Thank you. You’ll hear first when classes open.';
+          // Swap the form for a clear thank-you so the confirmation can't be missed.
+          var done = document.createElement('div');
+          done.className = 'yg-done';
+          done.setAttribute('role', 'status');
+          done.setAttribute('tabindex', '-1');
+          done.innerHTML = '<p class="yg-done__title">You\u2019re on the list! \u2728</p>' +
+            '<p>Thank you. We\u2019ve emailed you the class details. If you can\u2019t see it, check your spam or promotions folder.</p>';
+          form.replaceWith(done);
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          done.focus({ preventScroll: true });
           if (window.va) window.va('event', { name: 'yoga_register_success' });
         } else if (result.error === 'duplicate') {
+          status.scrollIntoView({ behavior: 'smooth', block: 'center' });
           status.textContent = 'You’re already on the list with that email.';
         } else {
           status.textContent = 'That didn’t go through. Please try again, or email info@virwave.com.';
+          status.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       });
     })();
