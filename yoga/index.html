@@ -127,7 +127,7 @@
     .yg-band--sky { background: var(--sky); }
     .yg-band + .yg-wrap > h2:first-child { margin-top: var(--sp-12); }
     .yg-photo { width: 200px; height: 200px; border-radius: 50%; background: var(--paper); border: 3px solid var(--paper); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--hand); font-size: 1.5rem; color: var(--terra); position: relative; }
-    .yg-photo img { width: 170px !important; margin-top: 24px; }
+    .yg-photo { overflow: visible; border: 0; } .yg-photo .yg-kate-photo { width: 200px !important; height: 200px; border-radius: 50%; border: 4px solid var(--paper); } .yg-photo .yg-kate-leola { position: absolute; width: 90px !important; right: -34px; bottom: -22px; }
     .yg-kate { display: grid; grid-template-columns: 240px 1fr; gap: var(--sp-6); align-items: center; }
     .yg-kate img { height: auto; }
     @media (max-width: 640px) { .yg-kate { grid-template-columns: 1fr; justify-items: center; } }
@@ -281,7 +281,7 @@
     <section class="yg-band yg-band--sky"><div class="yg-wrap">
       <h2 id="kate">Hi, I'm Kate</h2>
       <div class="yg-kate">
-        <div class="yg-photo"><!-- Swap in Kate's photo here when she sends one. --><img src="/assets/img/yoga/leola.webp" alt="Leola, one of the VirWave sisters" width="420" height="420"></div>
+        <div class="yg-photo"><img class="yg-kate-photo" src="/assets/img/yoga/kate.webp" alt="Kate, smiling, at her TEDx talk" width="440" height="440"><img class="yg-kate-leola" src="/assets/img/yoga/leola.webp" alt="" width="420" height="420"></div>
         <div>
           <p>I&rsquo;m a 200-hour trained yoga teacher, trained in kids yoga with Kidding Around Yoga and in pre and postnatal yoga. I taught at a studio in Detroit for two years, taught private clients for six, and taught yoga at Wayne State University.</p>
           <p>I&rsquo;ve given two TEDx talks called <em>The Myth of Calm</em>. Everyone kept telling me to calm down, and nobody told me how. These classes are the how.</p>
