@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-path" content="/">
+
+  <title>VirWave Founding Families: first year of Premium for £29.99</title>
+  <meta name="description" content="Join VirWave's Founding Families: a first year of Premium in the new VirWave breathing game for your whole family, £29.99, starting at launch in early 2027.">
+  <link rel="canonical" href="https://virwave.com/founding">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VirWave">
+  <meta property="og:title" content="Be a VirWave Founding Family">
+  <meta property="og:description" content="A first year of Premium in the new VirWave breathing game for your whole family, £29.99.">
+  <meta property="og:url" content="https://virwave.com/founding">
+  <meta property="og:image" content="https://virwave.com/assets/img/og-default.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://virwave.com/assets/img/og-default.jpg">
+
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/js/analytics.js"></script>
+
+  <link rel="preload" href="/assets/fonts/gaegu-700.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Founding Families page reuses the VirWave Yoga look: warm, hand-made look that matches the Castlehaven posters.
+       Cream paper, brown ink, terracotta buttons, sky and grass, Kate's own
+       character and pose drawings. Fonts are self-hosted Latin subsets
+       (Gaegu for headings, Nunito for text), so nothing loads from a CDN.
+       Everything is page-scoped so the shared stylesheet is untouched. */
+    @font-face { font-family: 'Gaegu'; src: url('/assets/fonts/gaegu-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Nunito'; src: url('/assets/fonts/nunito-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Nunito'; src: url('/assets/fonts/nunito-800.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+
+    body.vw-yoga {
+      --cream: #FBF4E8; --paper: #FFFCF6; --ink: #3B2F2A; --ink-soft: #5E504A; --terra: #C96A4A; --terra-dark: #A8553A;
+      --grass: #A9C78A; --grass-dark: #8CB26E; --sky: #D6E8EF; --pink: #F4B6C8; --sun: #F0C86E; --line: rgba(59, 47, 42, 0.14);
+      --hand: 'Gaegu', 'Comic Sans MS', cursive; --body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--cream); color: var(--ink); font-family: var(--body);
+    }
+    body.vw-yoga .site-nav, body.vw-yoga .site-nav.is-scrolled { background: var(--ink); }
+    body.vw-yoga .site-footer { background: var(--ink); }
+    body.vw-yoga .site-nav .nav-links a.nav-cta { background: var(--terra); color: #fff !important; box-shadow: none; }
+    body.vw-yoga .site-nav .nav-links a.nav-cta:hover { background: var(--terra-dark); }
+
+    .yg { padding-bottom: var(--sp-16); }
+    .yg-wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--sp-6); }
+    .yg-narrow { max-width: 680px; }
+    .yg h1, .yg h2 { font-family: var(--hand); font-weight: 700; color: var(--ink); letter-spacing: 0; }
+    .yg h1 { font-size: clamp(3rem, 9vw, 5rem); line-height: 0.95; margin: 0 0 var(--sp-4); }
+    .yg h2 { font-size: clamp(2.2rem, 5.5vw, 3rem); line-height: 1; margin: var(--sp-16) 0 var(--sp-4); }
+    .yg h3 { font-family: var(--body); font-size: 1.25rem; font-weight: 800; margin: 0 0 var(--sp-2); color: var(--ink); }
+    .yg p, .yg li { font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft); }
+    .yg p { margin: 0 0 var(--sp-4); }
+    .yg a { color: var(--terra-dark); }
+    .yg strong { color: var(--ink); font-weight: 800; }
+    .yg-small { font-size: 0.95rem !important; }
+
+    /* Hero: sky, sun and a grassy hill with the two sisters sitting on it */
+    .yg-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky) 0%, #EAF2EE 70%); padding: calc(var(--sp-24) + var(--sp-4)) 0 0; }
+    .yg-hero::before { content: ""; position: absolute; top: 110px; right: 8%; width: 110px; height: 110px; border-radius: 50%; background: var(--sun); }
+    .yg-hero .yg-wrap { position: relative; text-align: center; }
+    .yg-hello { font-family: var(--hand); font-size: 1.6rem; color: var(--terra); margin: 0 0 var(--sp-2) !important; }
+    .yg-lede { font-size: 1.3rem !important; color: var(--ink) !important; max-width: 560px; margin: 0 auto var(--sp-6) !important; }
+    .yg-hill { position: relative; margin-top: var(--sp-6); height: 300px; }
+    .yg-hill::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 130px; background: var(--grass); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+    .yg-hill img { position: absolute; bottom: 60px; width: 230px; height: auto; z-index: 1; }
+    .yg-hill .yg-dewla { left: calc(50% - 235px); }
+    .yg-hill .yg-leola { left: calc(50% + 5px); }
+    @media (max-width: 640px) { .yg-hill { height: 220px; } .yg-hill img { width: 160px; bottom: 50px; } .yg-hill .yg-dewla { left: calc(50% - 165px); } .yg-hill .yg-leola { left: calc(50% + 5px); } .yg-hero::before { width: 64px; height: 64px; top: 76px; right: -16px; } .yg-hello { padding: 0 48px; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .yg-hill img { animation: yg-breathe 8s ease-in-out infinite; transform-origin: 50% 100%; }
+      .yg-hill .yg-leola { animation-delay: -4s; }
+    }
+    @keyframes yg-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .yg-grassband { background: var(--grass); height: 24px; }
+
+    .yg-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: center; margin: 0; }
+    .yg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 var(--sp-6); border-radius: 999px; border: 0; background: var(--terra); color: #fff !important; font-weight: 800; font-size: 1.05rem; cursor: pointer; text-decoration: none; font-family: var(--body); }
+    .yg-btn:hover { background: var(--terra-dark); }
+    .yg-btn--ghost { background: var(--paper); color: var(--terra-dark) !important; border: 2px solid var(--terra); }
+    .yg-btn--ghost:hover { background: #fff; }
+    .yg-btn:focus-visible, .yg input:focus-visible, .yg summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+    /* Cards look like the posters: cream paper, dashed stitch border */
+    .yg-card { background: var(--paper); border: 2px dashed var(--line); border-radius: 22px; padding: var(--sp-6); }
+    .yg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--sp-4); margin: var(--sp-6) 0; }
+    .yg-card p:last-child { margin-bottom: 0; }
+    .yg-when { display: inline-block; font-weight: 800; font-size: 0.95rem; color: var(--ink); background: var(--sky); border-radius: 999px; padding: 4px 14px; margin-bottom: var(--sp-3); align-self: flex-start; }
+
+    .yg-class { display: flex; flex-direction: column; }
+    .yg-class .yg-art { display: flex; justify-content: center; align-items: flex-end; gap: var(--sp-2); height: 170px; margin: 0 0 var(--sp-4); border-radius: 16px; background: linear-gradient(180deg, #EEF5F0 0 70%, var(--grass) 70% 100%); padding: var(--sp-3) var(--sp-3) 18px; }
+    .yg-class--garden .yg-art { background: linear-gradient(180deg, #FBEFF2 0 70%, var(--grass) 70% 100%); }
+    .yg-class .yg-art img { height: auto; max-height: 130px; width: auto; max-width: 48%; }
+    .yg-class h3 { font-family: var(--hand); font-size: 2.2rem; line-height: 1; }
+
+    .yg-steps { list-style: none; padding: 0; margin: var(--sp-6) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .yg-steps li { padding: var(--sp-2); margin: 0; text-align: center; }
+    .yg-steps img { height: 110px; width: auto; margin: 0 auto var(--sp-2); display: block; }
+    .yg-steps h3 { font-family: var(--hand); font-size: 1.8rem; margin: 0; }
+    .yg-steps p { font-size: 1rem; margin: 0; }
+
+    .yg-price { font-family: var(--hand); font-size: 3rem !important; line-height: 1; font-weight: 700; color: var(--ink) !important; margin: 0 0 var(--sp-2) !important; }
+    .yg-prices .yg-card { display: flex; flex-direction: column; }
+    .yg-prices .yg-btn { margin-top: auto; align-self: flex-start; }
+    .yg-prices .yg-card--pick { border: 2px solid var(--terra); }
+    .yg-timetable { margin: 0 0 var(--sp-4); }
+    .yg-slot { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: center; border-left: 4px solid var(--grass-dark); padding: var(--sp-1) var(--sp-4); margin: 0 0 var(--sp-3); }
+    .yg-slot h3 { font-size: 1.1rem; margin: 0; }
+    .yg-slot p { margin: 0; font-size: 1rem; }
+    .yg-slot .yg-full { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+    @media (max-width: 640px) { .yg-slot { grid-template-columns: 1fr; } }
+
+    .yg-safe { list-style: none; padding: 0; margin: var(--sp-4) 0; display: grid; gap: var(--sp-3); }
+    .yg-safe li { display: flex; gap: var(--sp-3); align-items: flex-start; margin: 0; }
+    .yg-safe li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%; background: var(--grass-dark); }
+
+    .yg-band { margin: var(--sp-16) 0 0; padding: var(--sp-4) 0 var(--sp-12); }
+    .yg-band > .yg-wrap > h2:first-child { margin-top: var(--sp-8); }
+    .yg-band + .yg-band { margin-top: 0; }
+    .yg-band--green { background: #E6EFD9; }
+    .yg-band--sky { background: var(--sky); }
+    .yg-band + .yg-wrap > h2:first-child { margin-top: var(--sp-12); }
+    .yg-photo { width: 200px; height: 200px; border-radius: 50%; background: var(--paper); border: 3px solid var(--paper); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--hand); font-size: 1.5rem; color: var(--terra); position: relative; }
+    .yg-photo { overflow: visible; border: 0; } .yg-photo .yg-kate-photo { width: 200px !important; height: 200px; border-radius: 50%; border: 4px solid var(--paper); } .yg-photo .yg-kate-leola { position: absolute; width: 90px !important; right: -34px; bottom: -22px; }
+    .yg-kate { display: grid; grid-template-columns: 240px 1fr; gap: var(--sp-6); align-items: center; }
+    .yg-kate img { height: auto; }
+    @media (max-width: 640px) { .yg-kate { grid-template-columns: 1fr; justify-items: center; } }
+
+    .yg-faq details { border-bottom: 2px dashed var(--line); padding: 0 var(--sp-1); margin: 0; }
+    .yg-faq summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--ink); list-style: none; }
+    .yg-faq summary::-webkit-details-marker { display: none; }
+    .yg-faq summary::after { content: "+"; margin-left: auto; padding-left: var(--sp-4); font-size: 1.5rem; color: var(--terra); }
+    .yg-faq details[open] summary::after { content: "\2212"; }
+    .yg-faq details p { font-size: 1rem; }
+
+    .yg form label { display: block; font-weight: 800; color: var(--ink); margin: var(--sp-4) 0 var(--sp-1); font-size: 1rem; }
+    .yg fieldset { border: 0; padding: 0; margin: var(--sp-4) 0 0; }
+    .yg legend { font-weight: 800; color: var(--ink); font-size: 1rem; margin-bottom: var(--sp-1); padding: 0; }
+    .yg input[type="text"], .yg input[type="email"] { width: 100%; min-height: 50px; border: 2px solid var(--line); border-radius: 14px; padding: 0 var(--sp-4); font-size: 1rem; font-family: var(--body); color: var(--ink); background: #fff; }
+    .yg-check { display: flex !important; gap: var(--sp-3); align-items: flex-start; font-weight: 400 !important; color: var(--ink-soft) !important; margin: var(--sp-2) 0 !important; }
+    .yg-check input { width: 22px; height: 22px; margin-top: 3px; flex: none; accent-color: var(--terra); }
+    .yg form .yg-actions { justify-content: flex-start; margin-top: var(--sp-6); }
+    .yg-done { text-align: center; padding: var(--sp-4) 0; outline: none; }
+    .yg-done__title { font-family: var(--hand); font-size: 2rem; font-weight: 700; color: var(--ink) !important; margin-bottom: var(--sp-2) !important; }
+    .yg-status { min-height: 1.6em; font-weight: 800; color: var(--ink) !important; margin-top: var(--sp-3) !important; }
+    .yg hr { border: 0; border-top: 2px dashed var(--line); margin: var(--sp-16) 0 var(--sp-4); }
+  </style>
+
+</head>
+<body class="vw-yoga">
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" aria-label="VirWave home">
+        <img src="/assets/logo_virwave.avif" alt="" width="32" height="32">
+        VirWave
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/yoga">Yoga</a></li>
+        <li><a href="/84">84-day challenge</a></li>
+        <li><a href="/account">Account</a></li>
+        <li><a href="#join" class="nav-cta">Join for &pound;29.99</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="yg">
+
+    <section class="yg-hero">
+      <div class="yg-wrap">
+        <p class="yg-hello">VirWave &middot; Founding Families</p>
+        <h1>Be one of the first families in our world</h1>
+        <p class="yg-lede">The new VirWave game is a breathing adventure for the whole family. Join now and get your first year of Premium for &pound;29.99.</p>
+        <div class="yg-actions">
+          <a class="yg-btn" href="https://buy.stripe.com/7sYcN6a7Y7gb5dmgs0bjW03" rel="noopener" data-track="founding_join_hero">Join for &pound;29.99</a>
+          <a class="yg-btn yg-btn--ghost" href="#what" data-track="founding_what_hero">What you get</a>
+        </div>
+        <div class="yg-hill" aria-hidden="true">
+          <img class="yg-dewla" src="/assets/img/yoga/dewla.webp" alt="" width="420" height="420">
+          <img class="yg-leola" src="/assets/img/yoga/leola.webp" alt="" width="420" height="420">
+        </div>
+      </div>
+    </section>
+    <div class="yg-grassband" aria-hidden="true"></div>
+
+    <div class="yg-wrap">
+      <h2 id="game">The game</h2>
+      <div class="yg-narrow">
+        <p>Your family hatches a Seedling from an egg and gives it a name. Together you explore magical lands, meet the friends who live there, and learn to breathe with shapes and colours along the way.</p>
+        <p>Dewla and Leola are sisters, and as your Seedling grows, it gets to help them on a big adventure.</p>
+        <p>A few minutes a day, at your own pace, with a pause whenever you want one.</p>
+      </div>
+
+      <h2 id="what">What Founding Families get</h2>
+      <div class="yg-grid">
+        <div class="yg-card"><h3>A full year of Premium</h3><p>Every challenge, including the 84-day story, plus extra shapes, scenes and sounds. Your year starts on launch day.</p></div>
+        <div class="yg-card"><h3>The whole family</h3><p>Up to 6 players on one grown-up account, each with their own Seedling.</p></div>
+        <div class="yg-card"><h3>New worlds first</h3><p>You&rsquo;ll see new lands and friends before anyone else, and we&rsquo;ll ask what you think.</p></div>
+      </div>
+    </div>
+
+    <section class="yg-band yg-band--green"><div class="yg-wrap">
+      <h2 id="join">Join</h2>
+      <div class="yg-prices yg-grid">
+        <div class="yg-card yg-card--pick">
+          <p class="yg-price">&pound;29.99</p>
+          <p><strong>First year of Premium for your family</strong>, paid once. Buying for someone else too? You can choose more than one at checkout.</p>
+          <a class="yg-btn" href="https://buy.stripe.com/7sYcN6a7Y7gb5dmgs0bjW03" rel="noopener" data-track="founding_join_price">Join for &pound;29.99</a>
+        </div>
+      </div>
+      <p class="yg-small yg-narrow">The game launches in early 2027. When it&rsquo;s live, we&rsquo;ll switch on Premium for the email you used at checkout. If it isn&rsquo;t live by 31 March 2027, you&rsquo;ll get a full refund. Payments go securely through Stripe to VirWave OAM UK Ltd.</p>
+    </div></section>
+
+    <section class="yg-band yg-band--sky"><div class="yg-wrap">
+      <h2 id="kate">Hi, I'm Kate</h2>
+      <div class="yg-kate">
+        <div class="yg-photo"><img class="yg-kate-photo" src="/assets/img/yoga/kate.webp" alt="Kate, smiling, at her TEDx talk" width="440" height="440"><img class="yg-kate-leola" src="/assets/img/yoga/leola.webp" alt="" width="420" height="420"></div>
+        <div>
+          <p>I make VirWave. I&rsquo;ve given two TEDx talks called <em>The Myth of Calm</em>, because everyone kept telling me to calm down and nobody told me how.</p>
+          <p>The game is the how, made into an adventure you can share. Founding Families help it get made, and help shape what comes next.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <div class="yg-wrap">
+      <h2 id="faq">Questions</h2>
+      <div class="yg-faq yg-narrow">
+        <details>
+          <summary>When does the game launch?</summary>
+          <p>Early 2027, on iPhone and Android. We&rsquo;ll email you the day it&rsquo;s ready.</p>
+        </details>
+        <details>
+          <summary>What if it&rsquo;s late?</summary>
+          <p>If the game isn&rsquo;t live by 31 March 2027, you get a full refund. Just reply to your receipt email any time before then if you change your mind.</p>
+        </details>
+        <details>
+          <summary>How do I unlock my year?</summary>
+          <p>On launch day we&rsquo;ll email you. Sign in to the game with the email you used at checkout (or the app email you gave us) and your year of Premium is already switched on.</p>
+        </details>
+        <details>
+          <summary>Who is it for?</summary>
+          <p>Families with kids from about 5, older kids, and grown-ups who want to play too. A grown-up sets up the account and each player gets their own Seedling.</p>
+        </details>
+        <details>
+          <summary>Does it renew?</summary>
+          <p>This is a one-off payment and nothing renews on its own. Near the end of your year, you choose whether to carry on.</p>
+        </details>
+        <details>
+          <summary>Can I give it as a present?</summary>
+          <p>Yes. Choose more than one at checkout and we&rsquo;ll email you a gift note for each, ready to pass on.</p>
+        </details>
+      </div>
+
+      <hr>
+      <p class="yg-small yg-narrow">VirWave is breathing and play for everyday wellbeing. If anyone feels lightheaded while breathing, pause and breathe normally.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 VirWave OAM. All rights reserved.</p>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/interest/">Contact</a></li>
+          <li><a href="/">Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
