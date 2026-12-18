@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-path" content="/">
+  <title>VirWave: a world to breathe in after dark</title>
+  <meta name="description" content="Five slow breaths a night, and a story that waits for you. No streaks, no guilt. Join the VirWave waitlist.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VirWave">
+  <meta property="og:title" content="A world to breathe in after dark">
+  <meta property="og:description" content="Five slow breaths a night, and a story that waits for you. No streaks, no guilt.">
+  <meta property="og:url" content="https://virwave.com/night">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <style>
+    :root {
+      --night: #0F1923;
+      --night-2: #142233;
+      --card: #17243A;
+      --line: #2B3D55;
+      --ink: #EEF4F8;
+      --muted: #AFC0CF;
+      --mint: #8CEBAA;
+      --blossom: #F2B8C8;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--sans); font-weight: 300; }
+    body { min-height: 100vh; }
+    a { color: var(--mint); }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 32px 24px 64px; }
+    .brand { font-family: var(--serif); letter-spacing: 0.18em; text-transform: uppercase; font-size: 14px; color: var(--muted); text-align: center; margin: 0 0 24px; }
+    .scene { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #0B1420 0%, #16263A 70%, #1B2E45 100%); }
+    .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .breath { transform-origin: 200px 214px; animation: breathe 10s ease-in-out infinite; }
+    @keyframes breathe { 0%, 100% { transform: scale(0.72); opacity: 0.55; } 40% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1); opacity: 0.95; } }
+    .cue { font-family: var(--serif); font-style: italic; fill: var(--ink); opacity: 0.85; }
+    .cue-in { animation: cueIn 10s ease-in-out infinite; }
+    .cue-out { animation: cueOut 10s ease-in-out infinite; }
+    @keyframes cueIn { 0%, 40% { opacity: 0.85; } 45%, 95% { opacity: 0; } 100% { opacity: 0.85; } }
+    @keyframes cueOut { 0%, 45% { opacity: 0; } 50%, 92% { opacity: 0.85; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .breath { animation: none; transform: scale(0.9); opacity: 0.85; }
+      .cue-in { animation: none; opacity: 0.85; }
+      .cue-out { animation: none; opacity: 0; }
+    }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.1; margin: 32px 0 16px; text-align: center; }
+    .lead { font-size: 18px; line-height: 1.55; color: var(--muted); text-align: center; margin: 0 0 32px; }
+    .story { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; margin: 0 0 32px; }
+    .story p { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.6; margin: 0; text-align: center; }
+    .points { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 16px; }
+    .points li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; font-size: 16px; line-height: 1.5; }
+    .points strong { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
+    .points span { color: var(--muted); }
+    .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+    .form-card h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0 0 8px; }
+    .form-card .sub { color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+    label.field { display: block; font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+    input[type="text"], input[type="email"], select {
+      width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--night-2);
+      color: var(--ink); font: inherit; font-size: 17px; padding: 12px 14px; margin: 0 0 20px;
+    }
+    input:focus, select:focus, button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .consent { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 24px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .consent input { width: 24px; height: 24px; flex: 0 0 24px; margin: 0; accent-color: var(--mint); }
+    button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: var(--mint); color: #0F1923; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+    button[disabled] { opacity: 0.6; cursor: default; }
+    .status { min-height: 24px; margin: 16px 0 0; font-size: 15px; color: var(--blossom); text-align: center; }
+    .thanks { display: none; text-align: center; }
+    .thanks h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 8px 0; }
+    .thanks p { color: var(--muted); line-height: 1.55; }
+    .small { font-size: 14px; color: var(--muted); text-align: center; margin: 24px 0 0; line-height: 1.5; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="brand">VirWave</p>
+
+    <div class="scene" role="img" aria-label="Sukadam at night: a full moon over a quiet river, a blossom tree on the bank, and a soft circle of light that grows as you breathe in and shrinks as you breathe out.">
+      <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8CEBAA" stop-opacity="0.55"/>
+            <stop offset="60%" stop-color="#8CEBAA" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#8CEBAA" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF6E5" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#FFF6E5" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g fill="#EEF4F8" opacity="0.7">
+          <circle cx="40" cy="48" r="1.2"/><circle cx="96" cy="30" r="0.9"/><circle cx="150" cy="70" r="1"/>
+          <circle cx="250" cy="36" r="1.1"/><circle cx="360" cy="90" r="0.9"/><circle cx="210" cy="104" r="0.8"/>
+          <circle cx="70" cy="120" r="0.8"/><circle cx="330" cy="140" r="1"/>
+        </g>
+        <circle cx="300" cy="78" r="60" fill="url(#moonGlow)"/>
+        <circle cx="300" cy="78" r="24" fill="#FFF6E5" opacity="0.92"/>
+        <path d="M0 270 C 70 240, 140 256, 200 246 S 330 232, 400 252 L400 400 L0 400 Z" fill="#132033"/>
+        <path d="M0 300 C 90 286, 170 302, 240 294 S 360 286, 400 296 L400 400 L0 400 Z" fill="#0E1A29"/>
+        <path d="M0 318 C 100 310, 200 326, 400 314" stroke="#8CEBAA" stroke-opacity="0.18" stroke-width="2" fill="none"/>
+        <path d="M30 338 C 140 330, 240 346, 380 336" stroke="#FFF6E5" stroke-opacity="0.12" stroke-width="1.5" fill="none"/>
+        <g>
+          <path d="M70 296 C 72 270, 66 252, 74 226" stroke="#0A121C" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M74 236 C 60 226, 48 222, 38 224" stroke="#0A121C" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M74 230 C 90 220, 104 218, 112 222" stroke="#0A121C" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g fill="#F2B8C8">
+            <circle cx="74" cy="206" r="26" opacity="0.32"/><circle cx="46" cy="214" r="18" opacity="0.3"/>
+            <circle cx="104" cy="210" r="19" opacity="0.3"/><circle cx="80" cy="190" r="16" opacity="0.38"/>
+            <circle cx="60" cy="198" r="3" opacity="0.8"/><circle cx="92" cy="204" r="2.5" opacity="0.8"/>
+            <circle cx="72" cy="216" r="2.5" opacity="0.8"/><circle cx="110" cy="220" r="2" opacity="0.7"/>
+            <circle cx="130" cy="262" r="1.8" opacity="0.6"/><circle cx="150" cy="284" r="1.5" opacity="0.5"/>
+          </g>
+        </g>
+        <g class="breath">
+          <circle cx="200" cy="214" r="78" fill="url(#glow)"/>
+          <circle cx="200" cy="214" r="54" fill="none" stroke="#8CEBAA" stroke-opacity="0.7" stroke-width="1.5"/>
+        </g>
+        <text class="cue cue-in" x="200" y="220" text-anchor="middle" font-size="17">breathe in</text>
+        <text class="cue cue-out" x="200" y="220" text-anchor="middle" font-size="17">breathe out</text>
+      </svg>
+    </div>
+
+    <h1>A world to breathe in after dark</h1>
+    <p class="lead">Five slow breaths a night. A story that waits for you. No streaks, no guilt.</p>
+
+    <div class="story">
+      <p>Two sisters. A river that swept one of them away. A boat you build one breath at a time, to bring her home.</p>
+    </div>
+
+    <ul class="points">
+      <li><strong>Safe after dark</strong><span>Night here is soft, never scary. A calm place for the end of a long day.</span></li>
+      <li><strong>The Shadow listens</strong><span>It's the stress you carried home. Rush and it thickens. Slow down and it thins.</span></li>
+      <li><strong>Room to breathe</strong><span>Nothing hurries you. Stay away a week and the world simply waits.</span></li>
+    </ul>
+
+    <section class="form-card" aria-labelledby="join-title">
+      <div id="night-form-wrap">
+        <h2 id="join-title">Join the waitlist</h2>
+        <p class="sub">Be first through the gate when it opens. We'll only write when there's something worth reading.</p>
+        <form id="night-form" novalidate>
+          <label class="field" for="nt-name">First name <span style="font-weight:300;color:var(--muted)">(optional)</span></label>
+          <input type="text" id="nt-name" name="name" autocomplete="given-name" maxlength="80">
+
+          <label class="field" for="nt-email">Email</label>
+          <input type="email" id="nt-email" name="email" autocomplete="email" required aria-describedby="nt-status">
+
+          <label class="field" for="nt-price">What would you pay a month?</label>
+          <select id="nt-price" name="price">
+            <option value="">Choose one (optional)</option>
+            <option value="2.99">£2.99</option>
+            <option value="4.99">£4.99</option>
+            <option value="7.99">£7.99</option>
+            <option value="free-only">I'd only use it free</option>
+          </select>
+
+          <div class="consent">
+            <input type="checkbox" id="nt-consent" name="consent">
+            <label for="nt-consent">Email me when VirWave's night world opens, and the odd update before then. I can unsubscribe any time. See our <a href="/privacy/">privacy policy</a>.</label>
+          </div>
+
+          <button type="submit" id="nt-submit">Join the waitlist</button>
+          <p class="status" id="nt-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="thanks" id="night-thanks" tabindex="-1">
+        <h2>You're on the list</h2>
+        <p>We'll write when the gate opens. Until then, try five slow breaths tonight.</p>
+      </div>
+    </section>
+
+    <p class="small">VirWave is a breathing app for calm, not a medical treatment.<br>If you're in crisis, please contact your local emergency services.</p>
+  </main>
+
+  <script src="/assets/js/supabase.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('night-form');
+      var btn = document.getElementById('nt-submit');
+      var status = document.getElementById('nt-status');
+      var params = new URLSearchParams(window.location.search);
+      var campaign = (params.get('utm_campaign') || params.get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 60) || null;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var email = document.getElementById('nt-email').value.trim();
+        var name = document.getElementById('nt-name').value.trim().slice(0, 80);
+        var price = document.getElementById('nt-price').value;
+        var consent = document.getElementById('nt-consent').checked;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please check your email address.'; return; }
+        if (!consent) { status.textContent = 'Please tick the box so we can email you when it opens.'; return; }
+        btn.disabled = true; status.textContent = 'Sending…';
+        var row = {
+          email: email,
+          email_normalized: email.toLowerCase(),
+          display_name: name || null,
+          consent_marketing: true,
+          consent_release_updates: true,
+          consent_privacy_version: '2026-03-04',
+          consented_at: new Date().toISOString(),
+          source: 'web_night',
+          event_code: 'night-waitlist-2027',
+          campaign_id: campaign,
+          interest_type: 'early-access',
+          message: price ? 'price: ' + price : null
+        };
+        var result = await VWSupabase.insert('event_interest', row);
+        btn.disabled = false;
+        if (result.ok || result.error === 'duplicate') {
+          document.getElementById('night-form-wrap').style.display = 'none';
+          var thanks = document.getElementById('night-thanks');
+          thanks.style.display = 'block';
+          thanks.focus();
+        } else {
+          status.textContent = 'Something went wrong. Please try again in a moment.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
